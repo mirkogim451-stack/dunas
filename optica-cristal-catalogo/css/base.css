@@ -1,0 +1,35 @@
+/* Logo como guía: trazo fino + trazo grueso redondeado, verde petróleo y verde cristal sobre blanco. */
+:root {
+  --petroleo: #00626e; --cristal: #009599; --noche: #063c44; --tinta: #12343a; --suave: #4d6b6b;
+  --vidrio: #eaf4f4; --linea: #cfe1e2; --aviso: #8a5a00; --aviso-f: #fff2d6; --error: #a52a2a; --error-f: #fde8e6;
+  --titulo: 'Quicksand', 'Trebuchet MS', sans-serif; --texto: 'Figtree', 'Segoe UI', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; -webkit-text-size-adjust: 100% }
+body { margin: 0; background: #fff; color: var(--tinta); font: 16px/1.5 var(--texto) }
+h1, h2, h3, p { margin: 0 }
+h1, h2, h3 { font-family: var(--titulo); text-wrap: balance; line-height: 1.1 }
+img, svg { display: block; max-width: 100% }
+[hidden] { display: none !important }
+button, input, select, textarea { font: inherit; color: inherit }
+button { cursor: pointer }
+a { color: inherit }
+:focus-visible { outline: 3px solid var(--cristal); outline-offset: 3px }
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 10px 20px; border: 0; border-radius: 23px;
+  background: var(--petroleo); color: #fff; font-weight: 600; text-decoration: none; transition: background .2s }
+.boton:hover { background: var(--noche) }
+.boton.claro { background: var(--vidrio); color: var(--petroleo) }
+.boton.claro:hover { background: var(--linea) }
+.wa { width: 20px; height: 20px; flex: none }
+.marca { display: flex; align-items: center; gap: 12px; text-decoration: none }
+.marca img:first-child { width: 50px }
+.marca img:last-child { width: 72px }
+dialog { border: 0; padding: 0; color: inherit; background: #fff; border-radius: 24px; max-height: calc(100dvh - 32px); max-width: calc(100vw - 32px); overflow: auto }
+dialog::backdrop { background: rgba(6, 60, 68, .62) }
+body:has(dialog[open]) { overflow: hidden }
+.cerrar { width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background: var(--vidrio); font-size: 24px; line-height: 1; color: var(--petroleo) }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+  html { scroll-behavior: auto }
+}

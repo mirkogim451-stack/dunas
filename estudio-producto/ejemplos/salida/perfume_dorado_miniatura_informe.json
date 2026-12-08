@@ -1,0 +1,84 @@
+{
+  "exportacion": {
+    "resolucion_origen": [
+      168,
+      248
+    ],
+    "ancho": 184,
+    "alto": 264,
+    "modo": "RGBA",
+    "abre_correctamente": true,
+    "canal_alfa": true,
+    "caja_producto": [
+      22,
+      39,
+      154,
+      201
+    ],
+    "exterior_transparente_%": 99.648,
+    "producto_toca_borde": false,
+    "esquinas_transparentes": true,
+    "errores": [],
+    "formato": "png",
+    "mime": "image/png",
+    "bytes": 45272,
+    "sha256": "14ccbc2c9040306625b19594bbe58c3d6e78752ad3d4e3710b3ce74969853b08",
+    "perfil_icc_conservado": false
+  },
+  "calidad": {
+    "comprobaciones": [
+      {
+        "comprobacion": "Original intacto",
+        "ok": true,
+        "detalle": "Hash SHA-256 del archivo original sin cambios."
+      },
+      {
+        "comprobacion": "Proporciones conservadas",
+        "ok": true,
+        "detalle": "Escala horizontal 4.0000, vertical 4.0000 (origen 42×62, resultado 168×248)."
+      },
+      {
+        "comprobacion": "Color fiel al original",
+        "ok": true,
+        "detalle": "Diferencia media de color en el producto: 4.37 (Lab, valores < 3 son prácticamente imperceptibles)."
+      },
+      {
+        "comprobacion": "Canal alfa válido",
+        "ok": true,
+        "detalle": "45.85% de píxeles totalmente transparentes, 9.20% semitransparentes."
+      },
+      {
+        "comprobacion": "Producto completo (no toca el borde)",
+        "ok": false,
+        "detalle": "2.64% del borde del lienzo tiene opacidad. Si el producto ya estaba cortado en la foto original, esto no se puede corregir."
+      },
+      {
+        "comprobacion": "Sin halos visibles",
+        "ok": false,
+        "detalle": "4.54% de los píxeles del contorno conservan el color del fondo."
+      },
+      {
+        "comprobacion": "Mejora sin desviación de color",
+        "ok": true,
+        "detalle": "Método: Interpolación Lanczos (clásica, sin IA). Desviación Lab media 3.02, PSNR 34.49 dB."
+      }
+    ],
+    "metricas": {
+      "resolucion_origen": [
+        42,
+        62
+      ],
+      "resolucion_resultado": [
+        168,
+        248
+      ],
+      "diferencia_color_media": 4.368,
+      "transparente_%": 45.85,
+      "semitransparente_%": 9.2,
+      "indice_halo_%": 4.545,
+      "piezas_separadas": 1
+    },
+    "todas_superadas": false,
+    "nota": "Las comprobaciones automáticas no sustituyen la revisión visual del producto."
+  }
+}

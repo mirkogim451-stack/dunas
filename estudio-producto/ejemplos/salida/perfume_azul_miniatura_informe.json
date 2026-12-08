@@ -1,0 +1,84 @@
+{
+  "exportacion": {
+    "resolucion_origen": [
+      168,
+      236
+    ],
+    "ancho": 184,
+    "alto": 252,
+    "modo": "RGBA",
+    "abre_correctamente": true,
+    "canal_alfa": true,
+    "caja_producto": [
+      46,
+      13,
+      95,
+      210
+    ],
+    "exterior_transparente_%": 99.974,
+    "producto_toca_borde": false,
+    "esquinas_transparentes": true,
+    "errores": [],
+    "formato": "png",
+    "mime": "image/png",
+    "bytes": 32833,
+    "sha256": "d9466d54d5515ffb6721dec2be7466b88e3594cf780e3cf47341bf02bd1a0851",
+    "perfil_icc_conservado": false
+  },
+  "calidad": {
+    "comprobaciones": [
+      {
+        "comprobacion": "Original intacto",
+        "ok": true,
+        "detalle": "Hash SHA-256 del archivo original sin cambios."
+      },
+      {
+        "comprobacion": "Proporciones conservadas",
+        "ok": true,
+        "detalle": "Escala horizontal 4.0000, vertical 4.0000 (origen 42×59, resultado 168×236)."
+      },
+      {
+        "comprobacion": "Color fiel al original",
+        "ok": true,
+        "detalle": "Diferencia media de color en el producto: 4.71 (Lab, valores < 3 son prácticamente imperceptibles)."
+      },
+      {
+        "comprobacion": "Canal alfa válido",
+        "ok": true,
+        "detalle": "61.13% de píxeles totalmente transparentes, 9.05% semitransparentes."
+      },
+      {
+        "comprobacion": "Producto completo (no toca el borde)",
+        "ok": true,
+        "detalle": "0.00% del borde del lienzo tiene opacidad. Si el producto ya estaba cortado en la foto original, esto no se puede corregir."
+      },
+      {
+        "comprobacion": "Sin halos visibles",
+        "ok": true,
+        "detalle": "0.36% de los píxeles del contorno conservan el color del fondo."
+      },
+      {
+        "comprobacion": "Mejora sin desviación de color",
+        "ok": true,
+        "detalle": "Método: Interpolación Lanczos (clásica, sin IA). Desviación Lab media 2.88, PSNR 36.42 dB."
+      }
+    ],
+    "metricas": {
+      "resolucion_origen": [
+        42,
+        59
+      ],
+      "resolucion_resultado": [
+        168,
+        236
+      ],
+      "diferencia_color_media": 4.711,
+      "transparente_%": 61.13,
+      "semitransparente_%": 9.05,
+      "indice_halo_%": 0.356,
+      "piezas_separadas": 1
+    },
+    "todas_superadas": true,
+    "nota": "Las comprobaciones automáticas no sustituyen la revisión visual del producto."
+  }
+}

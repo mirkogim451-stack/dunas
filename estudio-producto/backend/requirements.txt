@@ -1,0 +1,16 @@
+# Versiones probadas en Windows 10 + Python 3.14 (oct. 2026). Python >= 3.11.
+fastapi==0.157.0
+uvicorn[standard]==0.54.0
+python-multipart==0.0.32
+pydantic==2.14.1
+pydantic-settings==2.16.1
+pillow==12.3.0
+numpy==2.5.4
+opencv-python-headless==5.0.0.93
+# Segmentación (modelos ONNX, CPU). Para GPU NVIDIA: sustituir por rembg[gpu] (onnxruntime-gpu + CUDA).
+rembg[cpu]==2.0.85
+onnxruntime==1.31.0
+# OCR local (modelos PP-OCR en ONNX, incluidos en el paquete)
+rapidocr==3.10.0
+# Cliente HTTP para la integración generativa opcional y para las pruebas
+httpx==0.28.1

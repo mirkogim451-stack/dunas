@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>captura</title>
+<style>html,body{margin:0;background:#080808;overflow:hidden}iframe{border:0;display:block}</style>
+</head>
+<body>
+<!-- Herramienta interna: muestra una página de la web en un marco de tamaño exacto para sacar capturas. No se publica. -->
+<iframe id="f"></iframe>
+<script>
+  const p = new URLSearchParams(location.search);
+  const f = document.getElementById("f");
+  f.width = p.get("w") || 1440;
+  f.height = p.get("h") || 900;
+  f.src = "../" + (p.get("src") || "index.html");
+  f.addEventListener("load", () => {
+    setTimeout(() => {
+      const w = f.contentWindow, d = f.contentDocument;
+      let y = +(p.get("y") || 0);
+      const el = p.get("sel") && d.querySelector(p.get("sel"));
+      if (el) y = el.getBoundingClientRect().top + w.scrollY - (+(p.get("off") || 0));
+      d.documentElement.style.scrollBehavior = "auto";
+      // para la foto: sin animaciones y con todo visible
+      const st = d.createElement("style");
+      st.textContent = "*,*::before,*::after{transition:none!important;animation:none!important}.reveal{opacity:1!important;transform:none!important}";
+      d.head.appendChild(st);
+      d.querySelectorAll(".reveal").forEach((e) => e.classList.add("is-in"));
+      d.querySelectorAll("img[loading=lazy]").forEach((i) => (i.loading = "eager"));
+      w.scrollTo(0, y);
+      if (p.get("menu")) d.getElementById("burger").click();
+    }, 5200);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* Colores como variables (no inline) para que cada barbería pueda redefinirlos en su página pública. */
+@theme {
+  --color-ink: #0b0b0c;
+  --color-graphite: #2a2a2d;
+  --color-line: #e8e8ea;
+  --color-mist: #f5f5f6;
+  --color-paper: #fafafa;
+  --color-canvas: #ffffff;   /* fondo de la página pública */
+  --color-field: #ffffff;    /* fondo de inputs */
+  --color-hero: #0b0b0c;     /* portada */
+  --color-accent: #111111;   /* color de marca (se pisa por barbería) */
+  --color-on-accent: #ffffff;
+  --color-accent-soft: #111111;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-fraunces);
+}
+
+html { -webkit-tap-highlight-color: transparent; }
+body { background: var(--color-paper); color: var(--color-ink); font-feature-settings: "ss01", "cv11"; }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.animate-in { animation: fade-up 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+::selection { background: #0b0b0c; color: #fff; }
+
+/* ── Identidad de cada barbería (página pública y reserva) ── */
+.shop[data-theme="dark"] {
+  --color-ink: #fdf3e4;
+  --color-line: #3a2a27;
+  --color-mist: #1f1716;
+  --color-canvas: #110c0b;
+  --color-field: #1a1312;
+  --color-hero: #0a0606;
+  color-scheme: dark;
+}
+.shop { background: var(--color-canvas); color: var(--color-ink); }
+.shop[data-font="serif"] .shop-heading {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+}
+.shop ::selection { background: var(--color-accent); color: var(--color-on-accent); }
+
+/* Acento legible sobre el fondo (íconos): en tema oscuro, el rojo de marca se aclara. */
+.shop { --color-accent-soft: var(--color-accent); }
+.shop[data-theme="dark"] { --color-accent-soft: color-mix(in oklab, var(--color-accent) 55%, white); }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 40s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }

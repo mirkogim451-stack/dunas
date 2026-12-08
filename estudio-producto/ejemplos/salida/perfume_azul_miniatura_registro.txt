@@ -1,0 +1,13 @@
+[A] Análisis: {"formato": "PNG", "ancho": 42, "alto": 59, "modo_original": "RGB", "orientacion_exif": 1, "orientacion_corregida": false, "tiene_perfil_icc": false, "nombre_perfil_icc": null, "tiene_transparencia": false, "porcentaje_transparente": 0.0, "color_fondo_estimado": [245, 245, 245], "uniformidad_fondo": 6.28, "nitidez_laplaciana": 2662.9, "ruido_estimado": 3.0, "sha256": "f103eb8fc43695d60185256222eeb405578da9ad143cf97a6b42f2d3809aad7f", "bytes": 3360}
+[C] Mejora: Interpolación Lanczos (clásica, sin IA) [42, 59] -> [168, 236] | desviación color 2.88
+    aviso: Real-ESRGAN no está disponible: se amplió por interpolación. No se añaden detalles nuevos.
+[B] Fondo: IA (isnet-general-use) + clave de color | halo 0.356% | producto 35.84% del lienzo
+[F] Exportado 184x252 px, 32 KB, alfa=True, exterior transparente 99.974%, errores=[]
+    OK  Original intacto: Hash SHA-256 del archivo original sin cambios.
+    OK  Proporciones conservadas: Escala horizontal 4.0000, vertical 4.0000 (origen 42×59, resultado 168×236).
+    OK  Color fiel al original: Diferencia media de color en el producto: 4.71 (Lab, valores < 3 son prácticamente imperceptibles).
+    OK  Canal alfa válido: 61.13% de píxeles totalmente transparentes, 9.05% semitransparentes.
+    OK  Producto completo (no toca el borde): 0.00% del borde del lienzo tiene opacidad. Si el producto ya estaba cortado en la foto original, esto no se puede corregir.
+    OK  Sin halos visibles: 0.36% de los píxeles del contorno conservan el color del fondo.
+    OK  Mejora sin desviación de color: Método: Interpolación Lanczos (clásica, sin IA). Desviación Lab media 2.88, PSNR 36.42 dB.
+Listo en 3.9 s -> C:\Users\Mauricio Gimenez\Documents\Bot Apuestas\estudio-producto\ejemplos\salida

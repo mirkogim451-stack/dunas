@@ -1,0 +1,84 @@
+{
+  "exportacion": {
+    "resolucion_origen": [
+      600,
+      800
+    ],
+    "ancho": 660,
+    "alto": 860,
+    "modo": "RGBA",
+    "abre_correctamente": true,
+    "canal_alfa": true,
+    "caja_producto": [
+      169,
+      149,
+      325,
+      593
+    ],
+    "exterior_transparente_%": 99.966,
+    "producto_toca_borde": false,
+    "esquinas_transparentes": true,
+    "errores": [],
+    "formato": "png",
+    "mime": "image/png",
+    "bytes": 85139,
+    "sha256": "3f3f8077cd63131358ff83c6c88bc9dbf5e35c20d2b1a90032fcd64ef2ec5027",
+    "perfil_icc_conservado": false
+  },
+  "calidad": {
+    "comprobaciones": [
+      {
+        "comprobacion": "Original intacto",
+        "ok": true,
+        "detalle": "Hash SHA-256 del archivo original sin cambios."
+      },
+      {
+        "comprobacion": "Proporciones conservadas",
+        "ok": true,
+        "detalle": "Escala horizontal 1.0000, vertical 1.0000 (origen 600×800, resultado 600×800)."
+      },
+      {
+        "comprobacion": "Color fiel al original",
+        "ok": true,
+        "detalle": "Diferencia media de color en el producto: 1.33 (Lab, valores < 3 son prácticamente imperceptibles)."
+      },
+      {
+        "comprobacion": "Canal alfa válido",
+        "ok": true,
+        "detalle": "70.71% de píxeles totalmente transparentes, 1.03% semitransparentes."
+      },
+      {
+        "comprobacion": "Producto completo (no toca el borde)",
+        "ok": true,
+        "detalle": "0.00% del borde del lienzo tiene opacidad. Si el producto ya estaba cortado en la foto original, esto no se puede corregir."
+      },
+      {
+        "comprobacion": "Sin halos visibles",
+        "ok": true,
+        "detalle": "0.00% de los píxeles del contorno conservan el color del fondo."
+      },
+      {
+        "comprobacion": "Texto «105ML»: sólo cambia la región",
+        "ok": true,
+        "detalle": "0 píxeles modificados fuera de la región seleccionada."
+      }
+    ],
+    "metricas": {
+      "resolucion_origen": [
+        600,
+        800
+      ],
+      "resolucion_resultado": [
+        600,
+        800
+      ],
+      "diferencia_color_media": 1.333,
+      "transparente_%": 70.71,
+      "semitransparente_%": 1.03,
+      "indice_halo_%": 0.0,
+      "piezas_separadas": 3
+    },
+    "todas_superadas": true,
+    "nota": "Las comprobaciones automáticas no sustituyen la revisión visual del producto."
+  }
+}

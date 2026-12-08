@@ -1,0 +1,40 @@
+BOT DE ESTADÍSTICAS Y COMBINADAS — FÚTBOL
+==========================================
+
+MODOS
+- 1) GRATIS (no necesita clave): datos de football-data.co.uk. Premier, LaLiga, Serie A y Ligue 1.
+     Equipos, arqueros, faltas, corners, tarjetas, goles y resultado. Sin jugadores ni bajas.
+- 2) COMPLETO: API-Football. Las 6 ligas con jugadores. Para la temporada actual necesita plan pago.
+     Para este modo seguí los pasos de abajo.
+
+PROBAR EL BOT CON UNA TEMPORADA PASADA (gratis)
+   python probar_temporada.py 2526
+   Analiza toda la temporada partido por partido y te dice cuánto acertó y si hubiera ganado plata.
+
+1) Sacá tu clave gratis en https://dashboard.api-football.com (registrate y copiá la "API Key").
+2) Doble clic en INICIAR.bat. La primera vez te pide la clave y la guarda en config.json.
+3) Elegí el día, después los partidos (por número, rango o nombre), y esperá.
+4) Se abre un reporte en el navegador con las combinadas y el análisis de cada partido.
+
+5) Después te pregunta si querés que opine sobre TU combinada. Escribí una selección por línea,
+   con la cuota de tu casa al final (opcional), y una línea vacía para terminar. Ejemplos:
+      Mbappé más 0.5 remates al arco 1.45
+      Lunin más 2.5 atajadas 1.70
+      Tchouaméni más 0.5 tarjetas 3.00
+      Barcelona más 4.5 corners
+      partido Real Madrid más 24.5 faltas 1.85
+   Te dice la probabilidad de cada una, si la cuota tiene valor, cuál es la más floja y una
+   alternativa más segura.
+
+Ligas: Argentina, España, Italia, Francia, Inglaterra y Champions.
+Mercados: atajadas, remates, remates al arco, faltas cometidas/recibidas, quites, corners y tarjetas.
+
+Plan gratis: 100 consultas por día. Cada partido nuevo gasta unas 5; lo ya consultado queda
+guardado en la carpeta "cache" y no se vuelve a gastar.
+
+En config.json podés cambiar:
+- partidos_por_equipo: cuántos partidos recientes mira de cada equipo (8 por defecto)
+- mercados_favoritos: los mercados a los que les da prioridad
+- zona_horaria
+
+"Cuota justa" = la mínima que conviene aceptar. Si tu casa paga MÁS, la apuesta tiene valor.

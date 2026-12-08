@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Garejo Detail 21 — Presentación del sitio web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --ink: #080808; --carbon: #111111; --graphite: #1c1c1c;
+    --white: #f5f5f5; --silver: #c9cbce; --muted: #9a9a9a; --muted-2: #6b6b6b;
+    --line: rgba(245,245,245,.1); --line-strong: rgba(245,245,245,.2);
+    --accent: #00f3fa; --accent-rgb: 0, 243, 250;
+    --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --f-body: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; background: #2a2a2a; }
+  body { font-family: var(--f-body); color: var(--white); }
+
+  .slide { position: relative; width: 1280px; height: 720px; overflow: hidden; background: var(--ink); padding: 64px 72px; page-break-after: always; break-after: page; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  @media screen { body { padding: 24px 0; } .slide { margin: 0 auto 24px; box-shadow: 0 10px 40px rgba(0,0,0,.5); } }
+
+  /* brillo de marca */
+  .glow::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(60% 70% at 0% 100%, rgba(var(--accent-rgb), .16), transparent 60%), radial-gradient(40% 50% at 100% 0%, rgba(var(--accent-rgb), .06), transparent 70%); }
+  .slide > * { position: relative; }
+
+  /* pie de cada diapositiva */
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 30px; display: flex; justify-content: space-between; align-items: center; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted-2); }
+  .foot img { height: 11px; opacity: .85; }
+
+  .label { display: inline-flex; align-items: center; gap: 12px; font-size: 11px; letter-spacing: .38em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
+  .label b { color: var(--accent); font-weight: 600; letter-spacing: .2em; }
+  .label::after { content: ""; width: 44px; height: 1px; background: var(--line-strong); }
+  h1, h2, h3 { font-family: var(--f-display); font-weight: 500; margin: 0; letter-spacing: -.01em; }
+  h2 { font-size: 44px; line-height: 1.05; font-stretch: 110%; }
+  h2 em, h1 em { font-style: normal; font-weight: 300; color: var(--muted); }
+  .lead { font-size: 17px; line-height: 1.6; color: var(--silver); margin: 18px 0 0; max-width: 470px; }
+  .acc { color: var(--accent); }
+
+  /* marcos de dispositivos */
+  .browser { border-radius: 10px; overflow: hidden; border: 1px solid var(--line-strong); background: #0d0d0d; box-shadow: 0 30px 80px -20px rgba(0,0,0,.8), 0 0 60px -25px rgba(var(--accent-rgb), .45); }
+  .browser__bar { height: 26px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #161616; border-bottom: 1px solid var(--line); }
+  .browser__bar i { width: 8px; height: 8px; border-radius: 50%; background: #333; }
+  .browser__bar span { margin-left: 14px; flex: 1; height: 14px; border-radius: 7px; background: #0e0e0e; font-size: 8.5px; color: var(--muted-2); line-height: 14px; padding-left: 10px; letter-spacing: .04em; }
+  .browser img { display: block; width: 100%; }
+  .phone { width: 214px; padding: 9px; border-radius: 34px; background: #151515; border: 1px solid #2c2c2c; box-shadow: 0 30px 70px -20px rgba(0,0,0,.85), 0 0 50px -22px rgba(var(--accent-rgb), .5); }
+  .phone img { display: block; width: 100%; border-radius: 26px; }
+
+  /* lista con puntos */
+  .points { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 16px; }
+  .points li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; font-size: 15px; line-height: 1.5; color: var(--silver); }
+  .points li b { display: block; color: var(--white); font-weight: 600; font-size: 15.5px; margin-bottom: 2px; }
+  .ico { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(var(--accent-rgb), .45); background: rgba(var(--accent-rgb), .08); color: var(--accent); font-family: var(--f-display); font-size: 11px; font-weight: 600; }
+  .ico svg { width: 14px; height: 14px; fill: var(--accent); }
+
+  .two { display: grid; grid-template-columns: 420px 1fr; gap: 56px; align-items: center; height: 100%; padding-bottom: 30px; }
+
+  /* ---------- portada ---------- */
+  .cover { padding: 0; }
+  .cover__img { position: absolute; inset: 0 0 0 auto; width: 62%; background: url("../assets/fotos/correccion-ceramico-negro-1.jpg") 50% 70% / cover; filter: brightness(.72) contrast(1.05) saturate(.85);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 45%); mask-image: linear-gradient(to right, transparent, #000 45%); }
+  .cover__tint { position: absolute; inset: 0; background: radial-gradient(55% 80% at 10% 90%, rgba(var(--accent-rgb), .22), transparent 65%), linear-gradient(to top, rgba(8,8,8,.85), transparent 40%); }
+  .cover__body { position: absolute; left: 80px; top: 0; bottom: 0; width: 640px; display: flex; flex-direction: column; justify-content: center; }
+  .cover__logo { width: 340px; margin-bottom: 46px; }
+  .cover h1 { font-size: 64px; line-height: 1; font-stretch: 115%; text-transform: uppercase; font-weight: 600; }
+  .cover p { font-size: 18px; line-height: 1.6; color: var(--silver); margin: 26px 0 0; max-width: 480px; }
+  .cover__meta { margin-top: 48px; display: flex; gap: 34px; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+  .cover__meta span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 10px; vertical-align: middle; box-shadow: 0 0 10px var(--accent); }
+
+  /* ---------- objetivo ---------- */
+  .goal h2 { font-size: 54px; max-width: 900px; }
+  .goal__grid { margin-top: 58px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card { background: var(--carbon); border: 1px solid var(--line); border-radius: 12px; padding: 28px 26px; }
+  .card .n { font-family: var(--f-display); font-size: 12px; letter-spacing: .3em; color: var(--accent); }
+  .card h3 { font-size: 21px; margin: 16px 0 10px; font-weight: 500; }
+  .card p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+
+  /* ---------- notas sobre captura ---------- */
+  .shot-wrap { position: relative; }
+  .tag { position: absolute; display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: rgba(8,8,8,.92); border: 1px solid rgba(var(--accent-rgb), .6); font-size: 11.5px; font-weight: 600; color: var(--white); white-space: nowrap; box-shadow: 0 0 22px -6px rgba(var(--accent-rgb), .7); }
+  .tag i { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #041416; font-style: normal; font-size: 10px; font-weight: 700; display: grid; place-items: center; font-family: var(--f-display); }
+
+  /* ---------- celulares ---------- */
+  .phones { display: flex; gap: 30px; justify-content: center; align-items: flex-start; }
+  .phones .phone:nth-child(2) { margin-top: 40px; }
+  .phone-cap { margin-top: 14px; text-align: center; font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); }
+
+  /* ---------- whatsapp ---------- */
+  .chat { width: 330px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line-strong); background: #0b141a; box-shadow: 0 30px 70px -20px rgba(0,0,0,.85), 0 0 50px -22px rgba(var(--accent-rgb), .45); }
+  .chat__top { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #1f2c34; font-size: 13px; font-weight: 600; }
+  .chat__top i { width: 30px; height: 30px; border-radius: 50%; background: #000 url("../assets/favicon.png") center / 70% no-repeat; border: 1px solid #333; }
+  .chat__top small { display: block; font-weight: 400; color: #8696a0; font-size: 10.5px; }
+  .chat__body { padding: 18px 14px 22px; }
+  .bubble { margin-left: auto; max-width: 270px; background: #005c4b; border-radius: 10px 2px 10px 10px; padding: 10px 12px 8px; font-size: 12.5px; line-height: 1.55; color: #e9edef; }
+  .bubble small { display: block; text-align: right; font-size: 9.5px; color: #9fd3c7; margin-top: 4px; }
+  .example { margin-top: 10px; text-align: center; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted-2); }
+
+  /* ---------- lista de servicios ---------- */
+  .svc { list-style: none; margin: 26px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .svc li { display: flex; gap: 18px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line); font-family: var(--f-display); font-size: 17px; letter-spacing: .02em; text-transform: uppercase; font-stretch: 108%; }
+  .svc li span { font-size: 11px; color: var(--accent); letter-spacing: .2em; }
+
+  /* ---------- canales ---------- */
+  .channels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 30px; }
+  .ch { background: var(--carbon); border: 1px solid var(--line); border-radius: 12px; padding: 20px 20px 18px; }
+  .ch .k { font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+  .ch .v { margin-top: 8px; font-family: var(--f-display); font-size: 19px; font-weight: 500; }
+  .ch .d { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+  /* ---------- extras ---------- */
+  .extras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
+  .extras .card { padding: 22px; }
+  .extras .card h3 { font-size: 17px; margin-top: 12px; }
+  .extras .card p { font-size: 13px; }
+
+  /* ---------- pendientes ---------- */
+  .todo { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 22px; }
+  .todo li { display: grid; grid-template-columns: 22px 1fr; gap: 14px; background: var(--carbon); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+  .todo li b { display: block; color: var(--white); font-size: 15.5px; font-weight: 600; margin-bottom: 4px; }
+  .todo li::before { content: ""; width: 18px; height: 18px; margin-top: 2px; border-radius: 5px; border: 1.5px solid rgba(var(--accent-rgb), .7); }
+
+  .ready { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .ready .k { font-size: 11px; letter-spacing: .35em; text-transform: uppercase; color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .chips span { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: rgba(var(--accent-rgb), .07); border: 1px solid rgba(var(--accent-rgb), .35); font-size: 13px; color: var(--white); }
+  .chips span::before { content: "✓"; color: var(--accent); font-weight: 700; }
+
+  /* ---------- cierre ---------- */
+  .close { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .close img.logo { width: 300px; margin-bottom: 44px; }
+  .close h2 { font-size: 58px; text-transform: uppercase; font-weight: 600; font-stretch: 115%; }
+  .close p { font-size: 18px; color: var(--silver); max-width: 640px; line-height: 1.6; margin: 22px auto 0; }
+  .steps { display: flex; gap: 14px; margin-top: 44px; }
+  .steps span { padding: 12px 20px; border-radius: 999px; border: 1px solid var(--line-strong); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--silver); }
+  .steps span.on { background: var(--accent); border-color: var(--accent); color: #041416; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- 1 · PORTADA -->
+<section class="slide cover">
+  <div class="cover__img"></div>
+  <div class="cover__tint"></div>
+  <div class="cover__body">
+    <img class="cover__logo" src="../assets/logo-letras.webp" alt="Garejo Detail 21">
+    <h1>Tu nueva<br><span class="acc">página web</span></h1>
+    <p>Un sitio pensado para que cada persona que ve tu trabajo pueda conocerte, confiar y escribirte en un solo toque.</p>
+    <div class="cover__meta"><span>Propuesta de sitio web</span><span>Diciembre 2026</span></div>
+  </div>
+</section>
+
+<!-- 2 · OBJETIVO -->
+<section class="slide glow goal">
+  <p class="label"><b>01</b> El objetivo</p>
+  <h2>Menos vueltas para el cliente,<br><em>más consultas para vos.</em></h2>
+  <div class="goal__grid">
+    <div class="card"><span class="n">TODO EN UN LUGAR</span><h3>Una sola dirección para compartir</h3><p>Servicios, trabajos, opiniones, ubicación y contacto reunidos en un link que podés poner en Instagram, WhatsApp o Google.</p></div>
+    <div class="card"><span class="n">CONTACTO DIRECTO</span><h3>WhatsApp a un toque</h3><p>Desde cualquier página el cliente te escribe sin copiar números ni buscar tu perfil. El pedido de presupuesto llega ordenado.</p></div>
+    <div class="card"><span class="n">CONFIANZA</span><h3>Tu trabajo habla por vos</h3><p>Fotos reales del taller y opiniones reales de Google, para que el cliente llegue decidido antes de escribirte.</p></div>
+  </div>
+  <div class="foot"><img src="../assets/logo-letras.webp" alt=""><span>02</span></div>
+</section>
+
+<!-- 3 · PRIMERA IMPRESIÓN -->
+<section class="slide glow">
+  <div class="two" style="grid-template-columns: 330px 1fr; gap: 50px;">
+    <div>
+      <p class="label"><b>02</b> Primera impresión</p>
+      <h2>Una portada<br><em>a la altura del taller.</em></h2>
+      <p class="lead" style="max-width:330px">Lo primero que ve el cliente es un auto terminado en tu estudio, tu nombre y dos caminos claros.</p>
+      <ul class="points">
+        <li><span class="ico">1</span><div><b>Solicitar presupuesto</b>Lleva directo al contacto.</div></li>
+        <li><span class="ico">2</span><div><b>Ver servicios</b>Para el que todavía está decidiendo.</div></li>
+        <li><span class="ico">3</span><div><b>Botón de WhatsApp siempre visible</b>Acompaña en todas las páginas.</div></li>
+      </ul>
+    </div>
+    <div class="shot-wrap">
+      <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>garejodetail21 · Inicio</span></div><img src="capturas/pc-hero.jpg" alt=""></div>
+      <span class="tag" style="left: 30px; top: 412px;"><i>1</i>Solicitar presupuesto</span>
+      <span class="tag" style="left: 232px; top: 412px;"><i>2</i>Ver servicios</span>
+      <span class="tag" style="right: 46px; bottom: 74px;"><i>3</i>WhatsApp</span>
+    </div>
+  </div>
+  <div class="foot"><img src="../assets/logo-letras.webp" alt=""><span>03</span></div>
+</section>
+
+<!-- 4 · CELULAR -->
+<section class="slide glow">
+  <div class="two" style="grid-template-columns: 360px 1fr;">
+    <div>
+      <p class="label"><b>03</b> Pensada para el celular</p>
+      <h2>Donde están<br><em>tus clientes.</em></h2>
+      <p class="lead">La mayoría llega desde Instagram o WhatsApp, o sea desde el teléfono. Por eso cada pantalla se acomoda sola al celular.</p>
+      <ul class="points">
+        <li><span class="ico">✓</span><div><b>Menú compacto</b>Un cartelito chico con las secciones, sin tapar la página.</div></li>
+        <li><span class="ico">✓</span><div><b>Botones grandes</b>Fáciles de tocar con el pulgar.</div></li>
+      </ul>
+    </div>
+    <div class="phones">
+      <div><div class="phone"><img src="capturas/cel-inicio.jpg" alt=""></div><p class="phone-cap">Inicio</p></div>
+      <div><div class="phone"><img src="capturas/cel-menu.jpg" alt=""></div><p class="phone-cap">Menú</p></div>
+      <div><div class="phone"><img src="capturas/cel-contacto.jpg" alt=""></div><p class="phone-cap">Contacto</p></div>
+    </div>
+  </div>
+  <div class="foot"><img src="../assets/logo-letras.webp" alt=""><span>04</span></div>
+</section>
+
+<!-- 5 · CONTACTO POR WHATSAPP -->
+<section class="slide glow">
+  <p class="label"><b>04</b> Contacto en un toque</p>
+  <h2>El pedido te llega <em>listo para responder.</em></h2>
+  <div style="display:grid; grid-template-columns: 1fr 330px; gap: 48px; margin-top: 34px; align-items: start;">
+    <div>
+      <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>garejodetail21 · Contacto</span></div><img src="capturas/pc-contacto.jpg" alt="" style="height: 400px; object-fit: cover; object-position: top;"></div>
+    </div>
+    <div>
+      <ul class="points" style="margin: 0 0 24px; gap: 12px;">
+        <li><span class="ico">1</span><div><b>El cliente completa 3 datos</b>Nombre, auto y servicio que le interesa.</div></li>
+        <li><span class="ico">2</span><div><b>Se abre su WhatsApp</b>Con el mensaje ya escrito, dirigido a tu número.</div></li>
+      </ul>
+      <div class="chat">
+        <div class="chat__top"><i></i><div>Garejo Detail 21<small>291 504-1814</small></div></div>
+        <div class="chat__body"><div class="bubble">Hola, soy Martín. Quiero solicitar un presupuesto.<br><br>• Vehículo: Peugeot 208 2019<br>• Servicio: Corrección media de barniz<small>10:24 ✓✓</small></div></div>
+      </div>
+      <p class="example">Ejemplo de cómo llega el mensaje</p>
+    </div>
+  </div>
+  <div class="foot"><img src="../assets/logo-letras.webp" alt=""><span>05</span></div>
+</section>
+
+<!-- 6 · SERVICIOS -->
+<section class="slide glow">
+  <div class="two" style="grid-template-columns: 380px 1fr;">
+    <div>
+      <p class="label"><b>05</b> Servicios</p>
+      <h2>Cada tratamiento,<br><em>explicado simple.</em></h2>
+      <p class="lead">Una página con tus cinco servicios, cada uno con su foto real y una descripción clara.</p>
+      <ul class="svc">
+        <li><span>01</span>Abrillantado</li>
+        <li><span>02</span>Corrección media de barniz</li>
+        <li><span>03</span>Protección cerámica</li>
+        <li><span>04</span>Tratamiento cerámico</li>
+        <li><span>05</span>Detallado de motor</li>
+      </ul>
+    </div>
+    <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>garejodetail21 · Servicios</span></div><img src="capturas/pc-servicios.jpg" alt=""></div>
+  </div>
+  <div class="foot"><img src="../assets/logo-letras.webp" alt=""><span>06</span></div>
+</section>
+
+<!-- 7 · TRABAJOS -->
+<section class="slide glow">
+  <div class="two" style="grid-template-columns: 1fr 340px; gap: 54px;">
+    <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>garejodetail21 · Trabajos</span></div><img src="capturas/pc-trabajos.jpg" alt=""></div>
+    <div>
+      <p class="label"><b>06</b> Trabajos</p>
+      <h2>El resultado<br><em>habla.</em></h2>
+      <p class="lead">Una galería con los autos terminados en tu estudio. Sin fotos de internet: todo es trabajo propio.</p>
+      <ul class="points">
+        <li><span class="ico">✓</span><div><b>Filtros por servicio</b>Abrillantado, corrección, cerámico o motor.</div></li>
+        <li><span class="ico">✓</span><div><b>Foto en grande</b>Se toca y se ve completa, también deslizando en el celular.</div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><img src="../assets/logo-letras.webp" alt=""><span>07</span></div>
+</section>
+
+<!-- 8 · RESEÑAS -->
+<section class="slide glow">
+  <div class="two" style="grid-template-columns: 1fr 230px; gap: 50px;">
+    <div>
+      <p class="label"><b>07</b> Confianza</p>
+      <h2>Tus clientes ya te recomiendan.<br><em>Ahora se ve en tu web.</em></h2>
+      <p class="lead" style="max-width: 640px">Sumamos tus opiniones reales de Google, con tu calificación de <b class="acc">5,0 estrellas</b>. Con un toque, el cliente abre tu ficha de Google y las ve todas.</p>
+      <div class="browser" style="margin-top: 30px;"><div class="browser__bar"><i></i><i></i><i></i><span>garejodetail21 · Opiniones</span></div><img src="capturas/pc-resenas.jpg" alt="" style="height: 300px; object-fit: cover; object-position: 50% 12%;"></div>
+    </div>
+    <div><div class="phone" style="width: 230px"><img src="capturas/cel-resenas.jpg" alt=""></div></div>
+  </div>
+  <div class="foot"><img src="../assets/logo-letras.webp" alt=""><span>08</span></div>
+</section>
+
+<!-- 9 · TODO CONECTADO -->
+<section class="slide glow">
+  <div class="two" style="grid-template-columns: 430px 1fr; gap: 50px;">
+    <div>
+      <p class="label"><b>08</b> Todo conectado</p>
+      <h2>Cada camino<br><em>termina en vos.</em></h2>
+      <div class="channels">
+        <div class="ch"><div class="k">WhatsApp</div><div class="v">291 504-1814</div><div class="d">Botón fijo en todas las páginas y formulario de presupuesto.</div></div>
+        <div class="ch"><div class="k">Instagram</div><div class="v">@garejo.detail21</div><div class="d">Para ver el día a día del taller.</div></div>
+        <div class="ch"><div class="k">Ubicación</div><div class="v">Chiclana 1861</div><div class="d">Mapa de Google al pie de cada página, con "Cómo llegar".</div></div>
+        <div class="ch"><div class="k">Google</div><div class="v">5,0 ★★★★★</div><div class="d">Acceso directo a tu ficha y tus opiniones.</div></div>
+      </div>
+    </div>
+    <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>garejodetail21 · Inicio</span></div><img src="capturas/pc-sectores.jpg" alt=""></div>
+  </div>
+  <div class="foot"><img src="../assets/logo-letras.webp" alt=""><span>09</span></div>
+</section>
+
+<!-- 10 · DETALLES -->
+<section class="slide glow">
+  <div style="display:grid; grid-template-columns: 1fr 520px; gap: 50px; align-items: center;">
+    <div>
+      <p class="label"><b>09</b> Los detalles</p>
+      <h2>Prolija como <em>un trabajo<br>bien terminado.</em></h2>
+      <p class="lead">Los mismos colores de tu marca, y una experiencia que se siente profesional desde el primer segundo.</p>
+    </div>
+    <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>Pantalla de carga</span></div><img src="capturas/pc-carga.jpg" alt=""></div>
+  </div>
+  <div class="extras">
+    <div class="card"><span class="n">ENTRADA</span><h3>Pantalla de carga con tu logo</h3><p>Al entrar por primera vez, tu marca aparece con una línea celeste que se completa.</p></div>
+    <div class="card"><span class="n">NAVEGACIÓN</span><h3>Transiciones suaves</h3><p>Al pasar de una página a otra, unas franjas con tu logo hacen el cambio sin cortes.</p></div>
+    <div class="card"><span class="n">GOOGLE</span><h3>Preparada para buscadores</h3><p>Lleva tu rubro, dirección y contacto cargados para que Google entienda qué hacés y dónde estás.</p></div>
+  </div>
+  <div class="foot"><img src="../assets/logo-letras.webp" alt=""><span>10</span></div>
+</section>
+
+<!-- 11 · PARA PUBLICARLA -->
+<section class="slide glow">
+  <p class="label"><b>10</b> Para dejarla lista</p>
+  <h2>Lo que necesitamos de vos <em>para publicarla.</em></h2>
+  <ul class="todo">
+    <li><div><b>Horarios de atención</b>Hoy la web muestra "A confirmar" en el contacto.</div></li>
+    <li><div><b>Protección cerámica y tratamiento cerámico</b>Confirmar si son dos servicios distintos o uno solo.</div></li>
+    <li><div><b>Fotos originales en alta calidad</b>Las actuales salen de Instagram; con las originales la web se ve más nítida.</div></li>
+    <li><div><b>Fotos de "antes y después" (opcional)</b>Con una foto real del antes, podemos sumar un comparador deslizable.</div></li>
+  </ul>
+  <div class="ready">
+    <span class="k">Ya está cargado</span>
+    <div class="chips"><span>WhatsApp</span><span>Instagram</span><span>Dirección y mapa</span><span>Opiniones de Google</span><span>5 servicios</span><span>9 fotos de trabajos</span><span>4 páginas</span></div>
+  </div>
+  <div class="foot"><img src="../assets/logo-letras.webp" alt=""><span>11</span></div>
+</section>
+
+<!-- 12 · CIERRE -->
+<section class="slide glow close">
+  <img class="logo" src="../assets/logo-letras.webp" alt="Garejo Detail 21">
+  <h2>¿La ponemos <span class="acc">en línea?</span></h2>
+  <p>La web está terminada y funcionando. Con tus datos pendientes la dejamos publicada, lista para compartir en tu Instagram, tu WhatsApp y tu ficha de Google.</p>
+  <div class="steps"><span class="on">1 · Revisión</span><span>2 · Datos finales</span><span>3 · Publicación</span></div>
+</section>
+
+<script>
+  /* ?s=N muestra solo la diapositiva N (para exportarla como imagen) */
+  const n = +new URLSearchParams(location.search).get("s");
+  if (n) {
+    document.querySelectorAll(".slide").forEach((s, i) => { if (i !== n - 1) s.remove(); });
+    document.body.style.padding = "0";
+    const s = document.querySelector(".slide"); s.style.margin = "0"; s.style.boxShadow = "none";
+    document.documentElement.style.overflow = "hidden";
+  }
+</script>
+</body>
+</html>

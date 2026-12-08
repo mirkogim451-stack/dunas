@@ -1,0 +1,11 @@
+{
+  "api_key": "d340caaeb638389f51541e846fbe90bc",
+  "zona_horaria": "America/Argentina/Buenos_Aires",
+  "partidos_por_equipo": 8,
+  "cruces_h2h": 4,
+  "limite_por_minuto": 10,
+  "mercados_favoritos": [
+    "atajadas",
+    "remates"
+  ]
+}

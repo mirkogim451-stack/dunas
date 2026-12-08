@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Catálogo de lentes | Óptica Cristal New</title>
+<meta name="description" content="Mirá los lentes de receta y de sol disponibles en Óptica Cristal New y consultanos por WhatsApp.">
+<!-- Vista previa al compartir el link (WhatsApp, Instagram, Facebook) -->
+<meta property="og:type" content="website"><meta property="og:locale" content="es_AR"><meta property="og:site_name" content="Óptica Cristal New">
+<meta property="og:url" content="https://optica-cristal-new.vercel.app/"><meta property="og:title" content="Catálogo de lentes | Óptica Cristal New">
+<meta property="og:description" content="Lentes de receta, de sol y de contacto. Mirá los modelos disponibles y consultanos por WhatsApp.">
+<meta property="og:image" content="https://optica-cristal-new.vercel.app/assets/compartir.jpg"><meta property="og:image:secure_url" content="https://optica-cristal-new.vercel.app/assets/compartir.jpg"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Óptica Cristal New, catálogo de lentes">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://optica-cristal-new.vercel.app/assets/compartir.jpg"><meta name="theme-color" content="#00626e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Quicksand:wght@400;500;700&display=swap">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="css/base.css?v=47"><link rel="stylesheet" href="css/catalogo.css?v=47">
+</head>
+<body id="inicio">
+<div class="bienvenida" id="bienvenida" role="status">
+  <div class="bv-ojo"><img src="assets/isotipo.png?v=47" alt="" width="640" height="623" fetchpriority="high"></div>
+  <p><span>Bienvenido a</span> <b>Óptica Cristal New</b></p>
+  <div class="bv-barra" aria-hidden="true"></div>
+</div>
+<script>
+  // Se va cuando la página terminó de cargar (mínimo 2 s, máximo 5 s) o al tocarla.
+  (function () {
+    var b = document.getElementById('bienvenida'), r = document.documentElement, t0 = Date.now(), listo = false;
+    if (/^#lente-/.test(location.hash)) { b.remove(); return; } // enlace directo a un lente
+    r.classList.add('cargando');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches && b.animate) [].forEach.call(b.children, function (e, i) {
+      e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: i * 250, easing: 'ease-out', fill: 'backwards' });
+    });
+    // El fondo blanco sube hasta convertirse en la cabecera, el logo viaja a su lugar y la portada entra por partes.
+    function salir() {
+      if (listo) return; listo = true;
+      var cab = document.querySelector('.cabecera'), destino = cab && cab.querySelector('.marca img'), logo = b.querySelector('img');
+      var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      r.classList.remove('cargando');
+      if (!destino || !logo.animate) { b.remove(); return; }
+      if (quieto) { // el equipo pide menos movimiento: solo un fundido
+        b.style.pointerEvents = 'none';
+        b.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease-in-out', fill: 'both' }).onfinish = function () { b.remove(); };
+        return;
+      }
+      r.classList.add('entrando'); b.classList.add('fuera');
+      var a = logo.getBoundingClientRect(), d = destino.getBoundingClientRect(), curva = 'cubic-bezier(.7, 0, .15, 1)';
+      logo.animate([{ transform: 'none' }, { transform: 'translate(' + (d.left - a.left) + 'px,' + (d.top - a.top) + 'px) scale(' + d.width / a.width + ')' }], { duration: 950, delay: 120, easing: curva, fill: 'both' });
+      b.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 calc(100% - ' + cab.getBoundingClientRect().bottom + 'px) 0)' }], { duration: 950, delay: 120, easing: curva, fill: 'both' })
+        .onfinish = function () { destino.style.visibility = 'visible'; b.remove(); };
+      setTimeout(function () { r.classList.remove('entrando'); destino.style.visibility = ''; }, 2600);
+    }
+    b.onclick = salir;
+    addEventListener('keydown', function (e) { if (e.key === 'Escape') salir(); });
+    addEventListener('load', function () { setTimeout(salir, Math.max(0, 2000 - (Date.now() - t0))); });
+    setTimeout(salir, 5000);
+  })();
+</script>
+<noscript><style>.bienvenida { display: none }</style></noscript>
+<header class="cabecera">
+  <a class="marca" href="#inicio" aria-label="Óptica Cristal New, inicio"><img src="assets/isotipo.png" alt=""><img src="assets/nombre.png" alt=""></a>
+  <nav><a class="nav-link" href="#inicio" data-ir="inicio">Inicio</a><a class="nav-link" href="#catalogo" data-ir="lentes">Lentes</a><a class="nav-link" href="#contacto" data-ir="contacto">Lentes de contacto</a><button type="button" class="nav-link js-obras">Obras sociales</button><a class="nav-link" href="#local">El local</a><button type="button" class="sel-btn" id="sel-btn" aria-label="Mi selección, vacía"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.7 4 7.3 4c2 0 3.5 1.1 4.7 2.8C13.2 5.1 14.7 4 16.7 4c3.6 0 5.9 3.6 4.6 7.1-1.8 4.8-9.3 9.4-9.3 9.4Z"/></svg><span class="cuenta" id="sel-cuenta" hidden>0</span></button><a class="boton js-wa" target="_blank" rel="noopener"><span>WhatsApp</span></a><button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></nav>
+</header>
+<div class="menu" id="menu" hidden>
+  <a href="#inicio" data-ir="inicio"><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M10 10 20 2l10 8M13 8v10h14V8"/></svg><span><b>Inicio</b><small>La portada de la óptica</small></span></a>
+  <a href="#catalogo" data-ir="lentes"><svg viewBox="0 0 40 20" aria-hidden="true"><circle cx="9" cy="10" r="7"/><circle cx="31" cy="10" r="7"/><path d="M16 9q4-4 8 0"/></svg><span><b>Lentes</b><small>Armazones de receta y de sol</small></span></a>
+  <a href="#contacto" data-ir="contacto"><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M6 14Q8 3 20 3t14 11"/><path d="M6 14q14 6 28 0"/></svg><span><b>Lentes de contacto</b><small>Acuvue 2 y Acuvue Oasys</small></span></a>
+  <button type="button" class="js-obras"><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M20 6v8M16 10h8"/><rect x="8" y="1" width="24" height="18" rx="5"/></svg><span><b>Obras sociales</b><small>Coberturas con las que trabajamos</small></span></button>
+  <a href="#local"><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M20 19s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z"/><circle cx="20" cy="8" r="2.5"/></svg><span><b>El local</b><small>Dirección y contacto</small></span></a>
+</div>
+<main>
+  <section class="portada" data-vista="inicio">
+    <div class="portada-in">
+      <div class="dicho">
+        <h1>Tu próxima mirada <b>está acá</b></h1>
+        <p>Recorré los armazones que tenemos en el local. Si uno te gusta, escribinos y te contamos todo.</p>
+        <div class="acciones"><a class="boton blanco" href="#catalogo" id="ver">Ver lentes</a><a class="boton contorno" href="#contacto">Lentes de contacto</a><button type="button" class="boton contorno js-obras">Obras sociales</button></div>
+      </div>
+      <div class="vidriera">
+        <button type="button" id="probador" class="probador"></button>
+        <div id="formas" class="formas" role="group" aria-label="Elegí una forma de armazón"></div>
+      </div>
+    </div>
+  </section>
+  <section class="contacto" id="contacto" data-vista="contacto" aria-labelledby="contacto-t">
+    <div class="contacto-in">
+      <div class="contacto-txt">
+        <p class="sobre">Lentes de contacto</p>
+        <h2 id="contacto-t">Llevate tus lentes <b>en el día</b></h2>
+        <p>Tenemos en stock lentes esféricos, para miopía e hipermetropía.</p>
+        <div class="marcas" id="marcas"></div>
+      </div>
+      <form class="medir" id="medir">
+        <h3>¿Tenemos tu graduación?</h3>
+        <p>Elegí la de cada ojo como figura en tu receta.</p>
+        <div class="ojos">
+          <label>Ojo derecho<select id="od"></select></label>
+          <label>Ojo izquierdo<select id="oi"></select></label>
+        </div>
+        <label class="marca-sel">Marca<select id="cmarca"></select></label>
+        <div class="veredicto" id="veredicto" aria-live="polite"></div>
+        <a class="boton" id="cwa" target="_blank" rel="noopener"><span>Consultar por WhatsApp</span></a>
+        <small>Graduaciones en stock: de -0,50 a -12,00 y de +1,00 a +6,00. Necesitás tu receta de lentes de contacto.</small>
+      </form>
+    </div>
+  </section>
+  <section class="catalogo" id="catalogo" data-vista="lentes">
+    <div class="titular"><h2>Lentes disponibles</h2><p id="cuenta" aria-live="polite"></p></div>
+    <form class="filtros" id="filtros" role="search">
+      <label class="buscar"><span class="oculto">Buscar lentes</span><input type="search" id="buscar" placeholder="Buscar marca o modelo"></label>
+      <div class="tipos" id="tipos" role="group" aria-label="Tipo de lente"></div>
+      <div class="selects" id="selects"></div>
+      <button class="limpiar" type="reset" id="limpiar" hidden>Quitar filtros</button>
+    </form>
+    <div class="grilla" id="grilla"></div>
+    <div class="vacio" id="vacio" hidden></div>
+  </section>
+  <section class="local" id="local">
+    <div class="local-in">
+      <img src="assets/isotipo-blanco.png" alt="" width="150">
+      <div><h2>40 años <b>cuidando tu visión</b></h2><p>Vení a probarte los que elegiste. Te asesoramos con tu receta y las medidas del armazón.</p></div>
+      <div class="datos"><a id="mapa" target="_blank" rel="noopener"></a><a class="ig" id="ig" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span></span></a><button type="button" class="enlace js-obras">Ver obras sociales</button><a class="boton blanco js-wa" target="_blank" rel="noopener"><span id="tel"></span></a></div>
+      <div class="mapa-caja" id="mapa-caja" hidden><iframe id="mapa-iframe" title="Mapa de cómo llegar a la óptica" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="mapa-ir" id="mapa-ir" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6"/></svg>Cómo llegar</a></div>
+    </div>
+  </section>
+</main>
+<dialog id="obras" aria-labelledby="obras-t">
+  <div class="obras-cab"><div><h2 id="obras-t">Obras sociales</h2><p>Coberturas con las que trabajamos</p></div><button type="button" class="cerrar" aria-label="Cerrar">×</button></div>
+  <ul id="obras-lista"></ul>
+  <div class="obras-pie"><p>¿Querés saber qué te cubre la tuya?</p><a class="boton" id="obras-wa" target="_blank" rel="noopener"><span>Consultar cobertura</span></a></div>
+</dialog>
+<dialog id="seleccion" aria-labelledby="sel-t">
+  <div class="obras-cab"><div><h2 id="sel-t">Mi selección</h2><p id="sel-sub"></p></div><button type="button" class="cerrar" aria-label="Cerrar">×</button></div>
+  <ul id="sel-lista" class="sel-lista"></ul>
+  <div class="sel-vacia" id="sel-vacia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.7 4 7.3 4c2 0 3.5 1.1 4.7 2.8C13.2 5.1 14.7 4 16.7 4c3.6 0 5.9 3.6 4.6 7.1-1.8 4.8-9.3 9.4-9.3 9.4Z"/></svg><p><b>Todavía no guardaste lentes</b>Tocá el corazón de los que te gusten y mandalos todos juntos por WhatsApp.</p><a class="boton" href="#catalogo" id="sel-ver">Ver lentes</a></div>
+  <div class="obras-pie sel-pie" id="sel-pie"><button type="button" class="enlace-osc" id="sel-vaciar">Vaciar</button><a class="boton" id="sel-wa" target="_blank" rel="noopener"><span>Consultar todos por WhatsApp</span></a></div>
+</dialog>
+<dialog id="ficha" aria-labelledby="ficha-t"></dialog>
+<script src="js/config.js?v=47"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="js/datos-online.js?v=47"></script><script src="js/comun.js?v=47"></script><script src="js/catalogo.js?v=47"></script>
+</body>
+</html>

@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simonas Showroom — Catálogo (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1f1b19; --muted:#6f6660; --rosa:#d9a7a0; --rosa-d:#b9837b;
+    --arena:#efe6db; --papel:#fbf8f4; --linea:#e6ddd2; --wa:#25d366;
+    --serif:"Fraunces", Georgia, "Times New Roman", serif;
+    --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--papel);line-height:1.55}
+  a{color:inherit}
+  img,svg{display:block}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+
+  .demo-bar{background:var(--ink);color:#f3ece4;font-size:12.5px;text-align:center;padding:7px 14px}
+  .demo-bar b{color:#fff}
+
+  header{position:sticky;top:0;z-index:30;background:rgba(251,248,244,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+  nav{display:flex;align-items:center;gap:22px;height:64px}
+  .logo{font-family:var(--serif);font-size:24px;letter-spacing:.32em;text-decoration:none;font-weight:600}
+  .logo small{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.42em;color:var(--muted);font-weight:500;margin-top:-4px}
+  .nav-links{display:flex;gap:22px;margin-left:auto;font-size:14px}
+  .nav-links a{text-decoration:none;color:var(--muted)}
+  .nav-links a:hover{color:var(--ink)}
+  .bag-btn{position:relative;border:1px solid var(--ink);background:none;border-radius:999px;padding:8px 16px;font:600 13.5px var(--sans);cursor:pointer;display:flex;align-items:center;gap:8px}
+  .bag-btn .count{background:var(--ink);color:#fff;border-radius:999px;min-width:20px;height:20px;font-size:11.5px;display:grid;place-items:center;padding:0 5px}
+
+  /* HERO */
+  .hero{background:var(--arena);overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:30px;padding-top:56px;padding-bottom:56px}
+  .kicker{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--rosa-d);font-weight:600}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5.4vw,60px);line-height:1.04;margin:14px 0 18px}
+  .hero h1 em{font-style:italic;color:var(--rosa-d)}
+  .hero p{color:var(--muted);max-width:470px;font-size:16.5px}
+  .ctas{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 22px;font:600 14.5px var(--sans);text-decoration:none;cursor:pointer;border:1px solid transparent}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
+  .btn-wa{background:var(--wa);color:#fff}
+  .trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;font-size:13px;color:var(--muted)}
+  .trust span::before{content:"✓ ";color:var(--rosa-d);font-weight:700}
+  .hero-art{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .hero-art .tile{background:var(--papel);border-radius:18px;padding:10px;box-shadow:0 10px 30px rgba(60,40,30,.08)}
+  .hero-art .tile:nth-child(2){transform:translateY(28px)}
+  .hero-art .tile:nth-child(3){transform:translateY(-14px)}
+  .hero-art .tile:nth-child(4){transform:translateY(14px)}
+
+  section{padding:70px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.6vw,40px);line-height:1.1}
+  .sub{color:var(--muted);margin-top:6px}
+
+  /* FILTROS */
+  .filters{display:flex;flex-direction:column;gap:12px;margin-bottom:26px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .row-label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:6px;min-width:58px}
+  .chip{border:1px solid var(--linea);background:#fff;border-radius:999px;padding:7px 15px;font:500 13.5px var(--sans);cursor:pointer;color:var(--ink)}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chip.sz{min-width:44px}
+  .search{margin-left:auto;border:1px solid var(--linea);border-radius:999px;padding:9px 16px;font:14px var(--sans);min-width:220px;background:#fff}
+
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .card{cursor:pointer}
+  .card .ph{position:relative;background:var(--arena);border-radius:16px;overflow:hidden;aspect-ratio:4/5;display:grid;place-items:center;transition:transform .25s}
+  .card:hover .ph{transform:translateY(-3px)}
+  .card .ph svg{width:78%;height:auto}
+  .badge{position:absolute;top:12px;left:12px;background:#fff;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+  .badge.last{background:var(--ink);color:#fff}
+  .quick{position:absolute;right:10px;bottom:10px;background:#fff;border:none;border-radius:999px;padding:8px 13px;font:600 12.5px var(--sans);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+  .card h3{font:500 15px var(--sans);margin-top:12px}
+  .meta{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+  .price{font-weight:600}
+  .dots{display:flex;gap:5px}
+  .dots i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+  .sizes-mini{font-size:12px;color:var(--muted);margin-top:3px}
+  .empty{text-align:center;color:var(--muted);padding:40px 0;display:none}
+
+  /* PASOS */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .step{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:22px}
+  .step .n{font-family:var(--serif);font-size:30px;color:var(--rosa-d)}
+  .step h3{font-size:16px;margin:6px 0}
+  .step p{color:var(--muted);font-size:14px}
+
+  /* TALLES */
+  .talles{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--linea);font-size:14px}
+  th,td{padding:11px 14px;text-align:center;border-bottom:1px solid var(--linea)}
+  th{background:var(--arena);font-weight:600}
+  tr:last-child td{border-bottom:none}
+  .note{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+  /* INFO */
+  .info{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .info .box{background:var(--arena);border-radius:16px;padding:24px}
+  .info h3{font-family:var(--serif);font-weight:400;font-size:22px;margin-bottom:8px}
+  .info p,.info li{color:var(--muted);font-size:14.5px}
+  .info ul{list-style:none;display:grid;gap:4px}
+  .info a.btn{margin-top:14px}
+
+  .visit{background:var(--ink);color:#f3ece4;border-radius:24px;padding:42px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+  .visit h2{color:#fff}
+  .visit p{color:#cbbfb5;margin-top:10px}
+  .visit .addr{font-family:var(--serif);font-size:24px;color:#fff;margin-top:16px}
+  .visit .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+  .visit .btn-line{border-color:#f3ece4;color:#f3ece4}
+
+  footer{border-top:1px solid var(--linea);padding:30px 0 90px;font-size:13.5px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  .fab{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+  .fab svg{width:30px;height:30px}
+
+  /* MODAL */
+  .overlay{position:fixed;inset:0;background:rgba(25,18,15,.45);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}
+  .overlay.open{display:flex}
+  .modal{background:var(--papel);border-radius:22px;max-width:860px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;position:relative}
+  .modal .ph{background:var(--arena);display:grid;place-items:center;padding:30px;min-height:340px}
+  .modal .ph svg{width:80%;max-width:300px;height:auto}
+  .modal .body{padding:30px}
+  .x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:none;background:#fff;font-size:20px;cursor:pointer;z-index:2}
+  .modal h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.15}
+  .modal .price{font-size:20px;margin:6px 0 10px}
+  .modal .desc{color:var(--muted);font-size:14.5px}
+  .opt{margin-top:18px}
+  .opt label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .sw{display:flex;gap:9px;flex-wrap:wrap}
+  .sw button{width:32px;height:32px;border-radius:50%;border:2px solid #fff;outline:1px solid var(--linea);cursor:pointer}
+  .sw button.on{outline:2px solid var(--ink)}
+  .szs{display:flex;gap:8px;flex-wrap:wrap}
+  .szs button{min-width:46px;padding:8px 10px;border-radius:10px;border:1px solid var(--linea);background:#fff;font:500 14px var(--sans);cursor:pointer}
+  .szs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .qty{display:flex;align-items:center;gap:10px}
+  .qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--linea);background:#fff;font-size:18px;cursor:pointer}
+  .actions{display:grid;gap:10px;margin-top:24px}
+  .actions .btn{justify-content:center}
+  .hint{font-size:12.5px;color:var(--rosa-d);min-height:18px;margin-top:8px}
+
+  /* BOLSA */
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--papel);z-index:60;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.12)}
+  .drawer.open{transform:none}
+  .dr-head{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--linea)}
+  .dr-head h3{font-family:var(--serif);font-weight:400;font-size:24px}
+  .dr-items{flex:1;overflow:auto;padding:12px 22px}
+  .it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linea)}
+  .it .mini{background:var(--arena);border-radius:10px;aspect-ratio:4/5;display:grid;place-items:center}
+  .it .mini svg{width:80%}
+  .it b{font-weight:500;font-size:14.5px}
+  .it small{display:block;color:var(--muted);font-size:12.5px}
+  .it .rm{border:none;background:none;color:var(--muted);cursor:pointer;font-size:12.5px;text-decoration:underline}
+  .dr-foot{padding:18px 22px;border-top:1px solid var(--linea);display:grid;gap:12px}
+  .tot{display:flex;justify-content:space-between;font-weight:600;font-size:16px}
+  .dr-foot select,.dr-foot input{width:100%;border:1px solid var(--linea);border-radius:10px;padding:10px 12px;font:14px var(--sans);background:#fff}
+  .dr-empty{color:var(--muted);text-align:center;padding:50px 10px}
+  .shade{position:fixed;inset:0;background:rgba(25,18,15,.35);z-index:55;display:none}
+  .shade.open{display:block}
+
+  .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;z-index:70;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%)}
+
+  @media (max-width:960px){
+    .grid{grid-template-columns:repeat(3,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:760px){
+    .nav-links{display:none}
+    .bag-btn{margin-left:auto}
+    .hero .wrap{grid-template-columns:1fr;padding-top:36px}
+    .hero-art{order:-1;grid-template-columns:repeat(4,1fr);gap:8px}
+    .hero-art .tile{padding:4px;border-radius:12px;transform:none!important}
+    .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+    .search{margin-left:0;width:100%;min-width:0}
+    .talles,.info,.visit{grid-template-columns:1fr}
+    .visit{padding:28px}
+    .visit .btns{justify-content:flex-start}
+    .modal{grid-template-columns:1fr}
+    .modal .ph{min-height:230px;padding:20px}
+    .modal .ph svg{max-width:190px}
+    .modal .body{padding:22px}
+    section{padding:52px 0}
+  }
+  @media (max-width:420px){ .steps{grid-template-columns:1fr} .row-label{min-width:100%} }
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><b>Demo de propuesta</b> — diseño de ejemplo para Simonas Showroom. Fotos, prendas y precios son ilustrativos.</div>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#">SIMONAS<small>SHOWROOM</small></a>
+      <div class="nav-links">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#como-comprar">Cómo comprar</a>
+        <a href="#talles">Guía de talles</a>
+        <a href="#visitanos">Visitanos</a>
+      </div>
+      <button class="bag-btn" id="bagBtn" aria-label="Ver mi pedido">Mi pedido <span class="count" id="bagCount">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Showroom · Bahía Blanca · Envíos a todo el país</div>
+      <h1>Ropa linda para <em>todos los días</em>, elegida para vos.</h1>
+      <p>Mirá las novedades, elegí talle y color, y armá tu pedido. Te respondemos por WhatsApp con stock y forma de entrega.</p>
+      <div class="ctas">
+        <a class="btn btn-dark" href="#catalogo">Ver novedades</a>
+        <a class="btn btn-line" data-wa="Hola Simonas! Vengo de la web y quería hacer una consulta 🛍️">Escribinos</a>
+      </div>
+      <div class="trust">
+        <span>Envíos a todo el país</span><span>Todos los medios de pago</span><span>Showroom en el centro</span>
+      </div>
+    </div>
+    <div class="hero-art" id="heroArt"></div>
+  </div>
+</div>
+
+<section id="catalogo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Novedades de temporada</h2>
+        <p class="sub">Tocá una prenda para elegir talle y color.</p>
+      </div>
+    </div>
+    <div class="filters">
+      <div class="row" id="catRow"><span class="row-label">Prenda</span></div>
+      <div class="row" id="szRow"><span class="row-label">Talle</span></div>
+      <div class="row"><input class="search" id="q" type="search" placeholder="Buscar: vestido, jean, lino…"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty">No encontramos prendas con ese filtro. <a href="#" data-wa="Hola Simonas! Estoy buscando algo que no vi en la web, ¿me ayudan?">Preguntanos por WhatsApp</a>.</p>
+  </div>
+</section>
+
+<section id="como-comprar" style="background:#fff">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Cómo comprar</h2><p class="sub">Estés en Bahía o en cualquier punto del país.</p></div></div>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Elegí tus prendas</h3><p>Seleccioná talle y color y sumalas a tu pedido.</p></div>
+      <div class="step"><div class="n">02</div><h3>Envianos el pedido</h3><p>Con un toque se abre WhatsApp con todo el detalle ya escrito.</p></div>
+      <div class="step"><div class="n">03</div><h3>Confirmamos stock</h3><p>Te pasamos el total, las formas de pago y el costo de envío.</p></div>
+      <div class="step"><div class="n">04</div><h3>Retirá o recibí</h3><p>Pasá por el showroom o te lo mandamos a tu ciudad.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="talles">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Guía de talles</h2><p class="sub">Medidas en centímetros, tomadas sobre el cuerpo.</p></div></div>
+    <div class="talles">
+      <div>
+        <table>
+          <tr><th>Talle</th><th>Busto</th><th>Cintura</th><th>Cadera</th></tr>
+          <tr><td>S</td><td>84–88</td><td>64–68</td><td>90–94</td></tr>
+          <tr><td>M</td><td>88–92</td><td>68–72</td><td>94–98</td></tr>
+          <tr><td>L</td><td>92–98</td><td>72–78</td><td>98–104</td></tr>
+          <tr><td>XL</td><td>98–104</td><td>78–84</td><td>104–110</td></tr>
+        </table>
+      </div>
+      <div>
+        <table>
+          <tr><th>Jean</th><th>Cintura</th><th>Cadera</th></tr>
+          <tr><td>36</td><td>66</td><td>90</td></tr>
+          <tr><td>38</td><td>70</td><td>94</td></tr>
+          <tr><td>40</td><td>74</td><td>98</td></tr>
+          <tr><td>42</td><td>78</td><td>102</td></tr>
+          <tr><td>44</td><td>82</td><td>106</td></tr>
+        </table>
+      </div>
+    </div>
+    <p class="note">Medidas de referencia para la demo: se reemplazan por la tabla real del showroom. ¿Dudas con tu talle? <a href="#" data-wa="Hola Simonas! Tengo una duda con el talle, ¿me ayudan?">Te asesoramos por WhatsApp</a>.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="info">
+      <div class="box">
+        <h3>Envíos</h3>
+        <p>Enviamos a todo el país. En Bahía Blanca podés retirar en el showroom o coordinar envío a domicilio.</p>
+      </div>
+      <div class="box">
+        <h3>Medios de pago</h3>
+        <ul><li>Efectivo y transferencia</li><li>Tarjetas de débito y crédito</li><li>Billeteras virtuales</li></ul>
+      </div>
+      <div class="box">
+        <h3>Cambios</h3>
+        <p>Si el talle no te quedó, coordinamos el cambio. Consultá condiciones por WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visitanos" style="padding-top:0">
+  <div class="wrap">
+    <div class="visit">
+      <div>
+        <h2>Visitanos en el showroom</h2>
+        <p>Probate todo con tranquilidad. Los horarios los publicamos en nuestras historias de Instagram.</p>
+        <div class="addr">Brown 36 · Centro, Bahía Blanca</div>
+      </div>
+      <div class="btns">
+        <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=Simonas%20Showroom%20Brown%2036%20Bah%C3%ADa%20Blanca" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="btn btn-wa" data-wa="Hola Simonas! Quiero pasar por el showroom, ¿qué horario tienen hoy?">Consultar horario</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--ink);letter-spacing:.2em">SIMONAS</b> · Showroom de indumentaria femenina · Bahía Blanca</div>
+    <div><a href="https://www.instagram.com/simonas__showroom/" target="_blank" rel="noopener">Instagram @simonas__showroom</a></div>
+  </div>
+</footer>
+
+<a class="fab" id="fab" aria-label="WhatsApp" target="_blank" rel="noopener">
+  <svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.3-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.8 5.1 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.4-.2z"/></svg>
+</a>
+
+<!-- MODAL PRODUCTO -->
+<div class="overlay" id="ov">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="x" id="mx" aria-label="Cerrar">×</button>
+    <div class="ph" id="mArt"></div>
+    <div class="body">
+      <div class="kicker" id="mCat"></div>
+      <h3 id="mName"></h3>
+      <div class="price" id="mPrice"></div>
+      <p class="desc" id="mDesc"></p>
+      <div class="opt"><label>Color: <span id="mColorName"></span></label><div class="sw" id="mSw"></div></div>
+      <div class="opt"><label>Talle</label><div class="szs" id="mSz"></div></div>
+      <div class="opt"><label>Cantidad</label><div class="qty"><button id="qm">−</button><b id="qv">1</b><button id="qp">+</button></div></div>
+      <div class="hint" id="hint"></div>
+      <div class="actions">
+        <button class="btn btn-dark" id="addBag">Agregar a mi pedido</button>
+        <a class="btn btn-wa" id="askNow" target="_blank" rel="noopener">Consultar esta prenda por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOLSA -->
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Mi pedido">
+  <div class="dr-head"><h3>Mi pedido</h3><button class="x" style="position:static" id="dx" aria-label="Cerrar">×</button></div>
+  <div class="dr-items" id="drItems"></div>
+  <div class="dr-foot" id="drFoot">
+    <div class="tot"><span>Total estimado</span><span id="tot">$0</span></div>
+    <select id="entrega">
+      <option value="retiro">Retiro en el showroom (Bahía Blanca)</option>
+      <option value="envio-bb">Envío a domicilio en Bahía Blanca</option>
+      <option value="envio">Envío a otra ciudad</option>
+    </select>
+    <input id="ciudad" placeholder="¿A qué ciudad? (ej: Tres Arroyos)" style="display:none">
+    <input id="nombre" placeholder="Tu nombre (opcional)">
+    <a class="btn btn-wa" id="sendOrder" target="_blank" rel="noopener" style="justify-content:center">Enviar pedido por WhatsApp</a>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== CONFIGURACIÓN ===== */
+const WA = "5492914462737"; // número del directorio bahiashowroom.com — verificar con el link de WhatsApp de su Instagram
+
+const COLORS = {
+  "Negro":"#26221f","Crudo":"#efe7d8","Camel":"#c39a6b","Rosa":"#e2b4ad","Oliva":"#6f7248",
+  "Azul jean":"#4b6b8c","Celeste":"#a8c3da","Bordó":"#7a2b36","Gris":"#a09c98","Blanco":"#f7f5f1","Dorado":"#c9a54a"
+};
+
+/* ===== SILUETAS SVG ===== */
+const SHAPES = {
+  vestido:c=>`<path d="M84 26h32l-2 34q30 36 40 156H46q10-120 40-156z" fill="${c}"/>
+    <path d="M86 60q14 8 28 0" stroke="rgba(0,0,0,.18)" stroke-width="3" fill="none"/>
+    <path d="M84 26l-6-14M116 26l6-14" stroke="${c}" stroke-width="4"/>`,
+  fiesta:c=>`<path d="M80 24q20 18 40 0l4 40q-6 10-6 18 34 60 40 134H42q6-74 40-134 0-8-6-18z" fill="${c}"/>
+    <path d="M82 82q18 8 36 0" stroke="rgba(255,255,255,.35)" stroke-width="3" fill="none"/>
+    <path d="M110 90q20 50 18 126" stroke="rgba(255,255,255,.18)" stroke-width="6" fill="none"/>`,
+  musculosa:c=>`<path d="M78 30h10q12 26 24 0h10l3 40q14 10 12 130H63q-2-120 12-130z" fill="${c}"/>
+    <path d="M70 120h60" stroke="rgba(0,0,0,.08)" stroke-width="40"/>`,
+  remera:c=>`<path d="M70 38l20-8q10 12 20 0l20 8 34 32-18 18-14-10v126H68V78L54 88 36 70z" fill="${c}"/>
+    <path d="M90 30q10 14 20 0" stroke="rgba(0,0,0,.18)" stroke-width="3" fill="none"/>`,
+  camisa:c=>`<path d="M70 38l20-8 10 10 10-10 20 8 32 34-16 16-14-10v128H68V78L54 88 38 72z" fill="${c}"/>
+    <path d="M90 30l10 22 10-22" fill="rgba(0,0,0,.08)" stroke="rgba(0,0,0,.2)" stroke-width="2"/>
+    <path d="M100 52v150" stroke="rgba(0,0,0,.18)" stroke-width="2"/>
+    ${[72,100,128,156,184].map(y=>`<circle cx="104" cy="${y}" r="2.6" fill="rgba(0,0,0,.3)"/>`).join("")}`,
+  jean:c=>`<path d="M64 28h72l8 190h-36l-8-128-8 128H56z" fill="${c}"/>
+    <path d="M64 42h72" stroke="rgba(0,0,0,.25)" stroke-width="3"/>
+    <path d="M100 42v40M72 50q8 18 22 18M128 50q-8 18-22 18" stroke="rgba(255,255,255,.4)" stroke-width="2" fill="none" stroke-dasharray="4 3"/>`,
+  wide:c=>`<path d="M66 28h68l20 190h-46l-8-120-8 120H46z" fill="${c}"/>
+    <path d="M66 42h68" stroke="rgba(0,0,0,.25)" stroke-width="3"/>
+    <path d="M100 42v40" stroke="rgba(0,0,0,.2)" stroke-width="2"/>`,
+  tapado:c=>`<path d="M74 26l26 18 26-18 26 20 16 150-18 4-10-100v118H62V100L52 200l-18-4 16-150z" fill="${c}"/>
+    <path d="M100 44v172" stroke="rgba(0,0,0,.22)" stroke-width="2"/>
+    <path d="M74 26l14 50 12-32 12 32 14-50" fill="rgba(0,0,0,.1)"/>
+    ${[110,140,170].map(y=>`<circle cx="92" cy="${y}" r="3.5" fill="rgba(0,0,0,.35)"/>`).join("")}`,
+  cartera:c=>`<path d="M74 96q0-46 26-46t26 46" stroke="${c}" stroke-width="8" fill="none"/>
+    <rect x="44" y="92" width="112" height="100" rx="14" fill="${c}"/>
+    <path d="M44 120h112" stroke="rgba(0,0,0,.15)" stroke-width="3"/>
+    <rect x="92" y="114" width="16" height="12" rx="2" fill="#c9a54a"/>`,
+  aros:c=>`<circle cx="72" cy="64" r="6" fill="${c}"/><circle cx="128" cy="64" r="6" fill="${c}"/>
+    <path d="M72 70v12M128 70v12" stroke="${c}" stroke-width="3"/>
+    <circle cx="72" cy="122" r="38" stroke="${c}" stroke-width="7" fill="none"/>
+    <circle cx="128" cy="122" r="38" stroke="${c}" stroke-width="7" fill="none"/>`
+};
+function art(shape,color){
+  return `<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="100" cy="226" rx="62" ry="7" fill="rgba(60,40,30,.10)"/>
+    <g stroke-linejoin="round" stroke="rgba(60,40,30,.16)" stroke-width="1.5">${SHAPES[shape](COLORS[color]||color)}</g></svg>`;
+}
+
+/* ===== PRODUCTOS (ejemplo) ===== */
+const P = [
+  {id:1,cat:"Vestidos",name:"Vestido Lino Midi",price:38900,shape:"vestido",colors:["Crudo","Negro","Oliva"],sizes:["S","M","L"],badge:"Nuevo",desc:"Lino liviano con breteles finos y caída suelta. Ideal para el día o una salida de verano."},
+  {id:2,cat:"Vestidos",name:"Vestido Satén Fiesta",price:52500,shape:"fiesta",colors:["Negro","Bordó","Rosa"],sizes:["S","M","L"],badge:"Últimos talles",desc:"Satén con brillo suave, escote cruzado y largo midi. Para eventos y fiestas."},
+  {id:3,cat:"Tops",name:"Musculosa Morley",price:14900,shape:"musculosa",colors:["Negro","Blanco","Rosa","Camel"],sizes:["S","M","L","XL"],desc:"Básica que no puede faltar. Morley suave que se adapta al cuerpo."},
+  {id:4,cat:"Tops",name:"Remera Oversize Algodón",price:17500,shape:"remera",colors:["Blanco","Negro","Gris"],sizes:["S","M","L"],desc:"Calce amplio, algodón peinado y cuello redondo. Combina con todo."},
+  {id:5,cat:"Tops",name:"Camisa de Lino",price:29900,shape:"camisa",colors:["Blanco","Celeste","Camel"],sizes:["S","M","L","XL"],badge:"Nuevo",desc:"Camisa amplia de lino, se usa abierta como abrigo liviano o cerrada."},
+  {id:6,cat:"Jeans",name:"Jean Mom Tiro Alto",price:36900,shape:"jean",colors:["Azul jean","Celeste","Negro"],sizes:["36","38","40","42","44"],desc:"Tiro alto, calce relajado y bota recta. Denim rígido de buena calidad."},
+  {id:7,cat:"Jeans",name:"Jean Wide Leg",price:39900,shape:"wide",colors:["Azul jean","Crudo"],sizes:["36","38","40","42","44"],badge:"Nuevo",desc:"Pierna ancha y largo al piso. Estiliza y queda increíble con zapatillas o tacos."},
+  {id:8,cat:"Abrigos",name:"Tapado de Paño",price:78000,shape:"tapado",colors:["Camel","Negro","Gris"],sizes:["S","M","L"],badge:"Últimos talles",desc:"Paño abrigado con forrería, solapa amplia y bolsillos. Un clásico de invierno."},
+  {id:9,cat:"Accesorios",name:"Cartera Eco Cuero",price:24900,shape:"cartera",colors:["Negro","Camel","Bordó"],sizes:["Único"],desc:"Mediana, con manija y correa larga desmontable. Entra todo lo del día."},
+  {id:10,cat:"Accesorios",name:"Aros Argolla",price:8900,shape:"aros",colors:["Dorado"],sizes:["Único"],desc:"Argollas livianas con baño dorado. El detalle que completa el look."}
+];
+
+const CATS = ["Todo","Vestidos","Tops","Jeans","Abrigos","Accesorios"];
+const SIZES = ["Todos","S","M","L","XL","36","38","40","42","44"];
+const $ = id => document.getElementById(id);
+const money = n => "$" + n.toLocaleString("es-AR");
+const waLink = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+
+/* ===== ESTADO ===== */
+let fCat="Todo", fSz="Todos", fQ="";
+let bag = [];
+try{ bag = JSON.parse(localStorage.getItem("simonas-bag")||"[]"); }catch(e){ bag=[]; }
+const saveBag = () => { try{ localStorage.setItem("simonas-bag",JSON.stringify(bag)); }catch(e){} };
+
+/* ===== CATÁLOGO ===== */
+function chips(rowId, list, get, set, cls){
+  const row=$(rowId);
+  list.forEach(v=>{
+    const b=document.createElement("button");
+    b.className="chip "+(cls||"")+(v===get()?" on":"");
+    b.textContent=v;
+    b.onclick=()=>{ set(v); row.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b)); render(); };
+    row.appendChild(b);
+  });
+}
+chips("catRow",CATS,()=>fCat,v=>fCat=v);
+chips("szRow",SIZES,()=>fSz,v=>fSz=v,"sz");
+$("q").addEventListener("input",e=>{ fQ=e.target.value.trim().toLowerCase(); render(); });
+
+function render(){
+  const list = P.filter(p =>
+    (fCat==="Todo"||p.cat===fCat) &&
+    (fSz==="Todos"||p.sizes.includes(fSz)||p.sizes.includes("Único")) &&
+    (!fQ || (p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(fQ))
+  );
+  $("grid").innerHTML = list.map(p=>`
+    <article class="card" data-id="${p.id}">
+      <div class="ph">
+        ${p.badge?`<span class="badge ${p.badge.startsWith("Últ")?"last":""}">${p.badge}</span>`:""}
+        ${art(p.shape,p.colors[0])}
+        <button class="quick" data-quick="${p.id}">Consultar</button>
+      </div>
+      <h3>${p.name}</h3>
+      <div class="meta"><span class="price">${money(p.price)}</span>
+        <span class="dots">${p.colors.map(c=>`<i style="background:${COLORS[c]}" title="${c}"></i>`).join("")}</span></div>
+      <div class="sizes-mini">Talles: ${p.sizes.join(" · ")}</div>
+    </article>`).join("");
+  $("empty").style.display = list.length?"none":"block";
+}
+$("grid").addEventListener("click",e=>{
+  const q=e.target.closest("[data-quick]");
+  if(q){ e.stopPropagation(); const p=P.find(x=>x.id==q.dataset.quick);
+    window.open(waLink(`Hola Simonas! Vi en la web *${p.name}* (${money(p.price)}) 🛍️ ¿Qué talles y colores tienen disponibles?`),"_blank"); return; }
+  const c=e.target.closest(".card"); if(c) openModal(+c.dataset.id);
+});
+
+/* ===== MODAL ===== */
+let cur=null, sel={color:null,size:null,qty:1};
+function openModal(id){
+  cur=P.find(p=>p.id===id);
+  sel={color:cur.colors[0], size:cur.sizes.length===1?cur.sizes[0]:null, qty:1};
+  $("mCat").textContent=cur.cat; $("mName").textContent=cur.name;
+  $("mPrice").textContent=money(cur.price); $("mDesc").textContent=cur.desc;
+  $("mSw").innerHTML=cur.colors.map(c=>`<button title="${c}" data-c="${c}" style="background:${COLORS[c]}"></button>`).join("");
+  $("mSz").innerHTML=cur.sizes.map(s=>`<button data-s="${s}">${s}</button>`).join("");
+  $("hint").textContent="";
+  paint(); $("ov").classList.add("open"); document.body.style.overflow="hidden";
+}
+function paint(){
+  $("mArt").innerHTML=art(cur.shape,sel.color);
+  $("mColorName").textContent=sel.color; $("qv").textContent=sel.qty;
+  $("mSw").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.c===sel.color));
+  $("mSz").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.s===sel.size));
+  $("askNow").href=waLink(`Hola Simonas! Vi en la web *${cur.name}* 🛍️\n• Color: ${sel.color}\n• Talle: ${sel.size||"a definir"}\n• Cantidad: ${sel.qty}\n¿Está disponible?`);
+}
+function closeModal(){ $("ov").classList.remove("open"); document.body.style.overflow=""; }
+$("mSw").onclick=e=>{ const b=e.target.closest("button"); if(b){ sel.color=b.dataset.c; paint(); } };
+$("mSz").onclick=e=>{ const b=e.target.closest("button"); if(b){ sel.size=b.dataset.s; $("hint").textContent=""; paint(); } };
+$("qm").onclick=()=>{ sel.qty=Math.max(1,sel.qty-1); paint(); };
+$("qp").onclick=()=>{ sel.qty=Math.min(10,sel.qty+1); paint(); };
+$("mx").onclick=closeModal;
+$("ov").onclick=e=>{ if(e.target.id==="ov") closeModal(); };
+$("addBag").onclick=()=>{
+  if(!sel.size){ $("hint").textContent="Elegí un talle para sumarla a tu pedido."; return; }
+  const ex=bag.find(i=>i.id===cur.id&&i.color===sel.color&&i.size===sel.size);
+  if(ex) ex.qty+=sel.qty; else bag.push({id:cur.id,color:sel.color,size:sel.size,qty:sel.qty});
+  saveBag(); drawBag(); closeModal(); toast(`${cur.name} se sumó a tu pedido`);
+};
+
+/* ===== BOLSA ===== */
+function drawBag(){
+  const n=bag.reduce((a,i)=>a+i.qty,0);
+  $("bagCount").textContent=n;
+  if(!bag.length){
+    $("drItems").innerHTML=`<div class="dr-empty">Tu pedido está vacío.<br>Elegí prendas del catálogo y aparecen acá.</div>`;
+    $("drFoot").style.display="none"; return;
+  }
+  $("drFoot").style.display="grid";
+  $("drItems").innerHTML=bag.map((i,k)=>{ const p=P.find(x=>x.id===i.id); return `
+    <div class="it"><div class="mini">${art(p.shape,i.color)}</div>
+      <div><b>${p.name}</b><small>${i.size==="Único"?"Talle único":"Talle "+i.size} · ${i.color} · x${i.qty}</small><button class="rm" data-rm="${k}">Quitar</button></div>
+      <div class="price">${money(p.price*i.qty)}</div></div>`; }).join("");
+  $("tot").textContent=money(bag.reduce((a,i)=>a+P.find(x=>x.id===i.id).price*i.qty,0));
+  orderLink();
+}
+function orderLink(){
+  const lines=bag.map((i,k)=>{ const p=P.find(x=>x.id===i.id); return `${k+1}. ${p.name} — ${i.size==="Único"?"talle único":"talle "+i.size} — ${i.color} x${i.qty}`; });
+  const tot=bag.reduce((a,i)=>a+P.find(x=>x.id===i.id).price*i.qty,0);
+  const ent=$("entrega").value, city=$("ciudad").value.trim(), name=$("nombre").value.trim();
+  const entTxt= ent==="retiro"?"Retiro en el showroom": ent==="envio-bb"?"Envío a domicilio en Bahía Blanca":`Envío a ${city||"otra ciudad"}`;
+  $("sendOrder").href=waLink(`Hola Simonas!${name?" Soy "+name+".":""} Quiero hacer este pedido desde la web 🛍️\n\n${lines.join("\n")}\n\nTotal estimado: ${money(tot)}\nEntrega: ${entTxt}\n¿Me confirman stock y formas de pago?`);
+}
+$("drItems").onclick=e=>{ const b=e.target.closest("[data-rm]"); if(b){ bag.splice(+b.dataset.rm,1); saveBag(); drawBag(); } };
+$("entrega").onchange=()=>{ $("ciudad").style.display=$("entrega").value==="envio"?"block":"none"; orderLink(); };
+$("ciudad").oninput=orderLink; $("nombre").oninput=orderLink;
+const openBag=()=>{ $("drawer").classList.add("open"); $("shade").classList.add("open"); };
+const closeBag=()=>{ $("drawer").classList.remove("open"); $("shade").classList.remove("open"); };
+$("bagBtn").onclick=openBag; $("dx").onclick=closeBag; $("shade").onclick=closeBag;
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeModal(); closeBag(); } });
+
+function toast(t){ const el=$("toast"); el.textContent=t; el.classList.add("show"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("show"),2200); }
+
+/* ===== INICIO ===== */
+$("heroArt").innerHTML=[["vestido","Crudo"],["jean","Azul jean"],["tapado","Camel"],["fiesta","Bordó"]]
+  .map(([s,c])=>`<div class="tile">${art(s,c)}</div>`).join("");
+document.querySelectorAll("[data-wa]").forEach(a=>{ a.href=waLink(a.dataset.wa); a.target="_blank"; a.rel="noopener"; });
+$("fab").href=waLink("Hola Simonas! Vengo de la web 🛍️");
+render(); drawBag();
+</script>
+</body>
+</html>

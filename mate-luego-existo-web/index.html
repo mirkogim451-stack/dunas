@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mate Luego Existo · Mates personalizados</title>
+<meta name="description" content="Mates personalizados con nombres, frases o símbolos especiales. Bombillas, termos, línea deluxe y regalos empresariales. Envíos a todo el país.">
+<meta name="theme-color" content="#9ACBCE">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Jost:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{
+  --celeste:#9ACBCE;
+  --celeste-2:#BFE0E2;
+  --celeste-soft:#E4F2F2;
+  --ink:#21363A;
+  --ink-2:#3C5357;
+  --paper:#F8F5EF;
+  --cream:#EFE7DA;
+  --wood:#9A643A;
+  --wood-dark:#5E3A1E;
+  --wood-soft:#E7D2B8;
+  --line:1.5px;
+  --r:20px;
+  --f-title:"Marcellus", "Times New Roman", serif;
+  --f-accent:"Cormorant Garamond", Georgia, serif;
+  --f-body:"Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --wrap:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{width:min(var(--wrap),100% - 36px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- tipografía ---------- */
+.eyebrow{font-family:var(--f-title);font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;display:inline-flex;align-items:center;gap:.8em;color:var(--ink-2)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.h-sec{font-family:var(--f-title);font-weight:400;font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.08;letter-spacing:.04em;text-transform:uppercase;margin:.35em 0 .3em}
+.h-sec em{font-family:var(--f-accent);font-style:italic;text-transform:none;letter-spacing:0;font-weight:500}
+.lead{font-size:1.08rem;color:var(--ink-2);max-width:56ch}
+.sec{padding:clamp(70px,10vw,120px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;gap:.6em;border:var(--line) solid var(--ink);border-radius:999px;padding:.85em 1.5em;font-weight:500;font-size:.95rem;letter-spacing:.04em;text-decoration:none;background:transparent;transition:background .25s,color .25s,transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:var(--ink-2)}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.btn-celeste{background:var(--celeste);border-color:var(--celeste);color:var(--ink)}
+.btn-celeste:hover{background:var(--celeste-2)}
+.btn svg{width:18px;height:18px}
+
+/* ---------- topbar + header ---------- */
+.topbar{background:var(--ink);color:var(--celeste-2);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;overflow:hidden;white-space:nowrap}
+.topbar-track{display:inline-flex;gap:48px;padding:9px 0;animation:marquee 38s linear infinite}
+.topbar-track span{display:inline-flex;align-items:center;gap:48px}
+.topbar-track span::after{content:"✿";color:var(--celeste)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+header.site{position:sticky;top:0;z-index:50;background:rgba(248,245,239,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(33,54,58,.1)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:52px;height:52px}
+.brand b{font-family:var(--f-title);font-weight:400;letter-spacing:.2em;font-size:.95rem;text-transform:uppercase;line-height:1.15}
+.brand b small{display:block;font-size:.66rem;letter-spacing:.3em;color:var(--ink-2)}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-size:.9rem;letter-spacing:.08em;position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--ink);transition:width .3s}
+.nav ul a:hover::after{width:100%}
+.bag-btn{position:relative;display:inline-flex;align-items:center;gap:8px;border:var(--line) solid var(--ink);border-radius:999px;background:none;padding:.55em 1.1em;font-size:.9rem}
+.bag-btn svg{width:18px;height:18px}
+.bag-count{min-width:22px;height:22px;border-radius:999px;background:var(--celeste);font-size:.75rem;font-weight:600;display:grid;place-items:center;padding:0 6px}
+.menu-btn{display:none;background:none;border:0;padding:6px}
+.menu-btn svg{width:26px;height:26px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:clamp(48px,7vw,90px) 0 clamp(60px,8vw,100px);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr;max-width:860px;text-align:center;justify-items:center}
+.hero .lead{margin-inline:auto}
+.hero-ctas,.hero-facts{justify-content:center}
+.hero .eyebrow::after{content:"";width:28px;height:1px;background:currentColor}
+.hero h1{font-family:var(--f-title);font-weight:400;font-size:clamp(2.8rem,7vw,5.6rem);line-height:.98;letter-spacing:.05em;text-transform:uppercase;margin:.3em 0 .25em}
+.hero h1 em{display:block;font-family:var(--f-accent);font-style:italic;text-transform:none;letter-spacing:0;font-size:.62em;color:var(--wood);margin-top:.15em}
+.hero .lead{font-size:1.15rem}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 40px}
+.hero-facts{display:flex;gap:32px;flex-wrap:wrap;padding-top:26px;border-top:1px solid rgba(33,54,58,.15)}
+.hero-facts div{font-size:.85rem;color:var(--ink-2);line-height:1.35}
+.hero-facts strong{display:block;font-family:var(--f-title);font-weight:400;font-size:1.6rem;color:var(--ink);letter-spacing:.04em}
+.hero-art{position:relative;aspect-ratio:1;max-width:540px;justify-self:center;width:100%}
+.hero-disc{position:absolute;inset:6%;border-radius:50%;background:var(--celeste)}
+.hero-disc::before{content:"";position:absolute;inset:5.5%;border-radius:50%;border:1px solid var(--ink);clip-path:polygon(0 0,100% 0,100% 30%,0 30%,0 72%,100% 72%,100% 100%,0 100%)}
+.hero-art .sprig{position:absolute;width:23%;top:24%}
+.hero-art .sprig.l{left:6%;transform:rotate(-14deg)}
+.hero-art .sprig.r{right:6%;transform:scaleX(-1) rotate(-14deg)}
+.hero-mate{position:absolute;left:50%;top:50%;width:44%;transform:translate(-50%,-50%);filter:drop-shadow(0 22px 22px rgba(33,54,58,.18))}
+.hero-word{position:absolute;left:0;right:0;text-align:center;font-family:var(--f-title);letter-spacing:.28em;text-transform:uppercase;font-size:clamp(1rem,2.4vw,1.5rem)}
+.hero-word.t{top:15%}
+.hero-word.b{bottom:14%}
+.badge-spin{position:absolute;right:0;bottom:4%;width:122px;height:122px;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:0 10px 30px rgba(33,54,58,.12)}
+.badge-spin svg.ring{position:absolute;inset:0;animation:spin 22s linear infinite}
+.badge-spin .in{font-family:var(--f-accent);font-style:italic;font-size:1.05rem;text-align:center;line-height:1.1}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- strip ---------- */
+.strip{border-block:1px solid var(--ink);background:var(--celeste-soft);overflow:hidden;white-space:nowrap}
+.strip-track{display:inline-flex;animation:marquee 30s linear infinite}
+.strip-track span{font-family:var(--f-title);text-transform:uppercase;letter-spacing:.18em;font-size:clamp(1rem,2vw,1.35rem);padding:16px 26px;display:inline-flex;align-items:center;gap:52px}
+.strip-track span::after{content:"";width:9px;height:9px;border-radius:50%;border:1px solid var(--ink)}
+
+/* ---------- catálogo ---------- */
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1px solid rgba(33,54,58,.35);background:transparent;border-radius:999px;padding:.5em 1.15em;font-size:.88rem;letter-spacing:.04em;transition:.2s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:26px}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(33,54,58,.08);transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -18px rgba(33,54,58,.28)}
+.card-media{position:relative;aspect-ratio:1/1;background:var(--celeste-soft);display:grid;place-items:center;overflow:hidden}
+.card-media::before{content:"";position:absolute;width:74%;aspect-ratio:1;border-radius:50%;background:var(--celeste);opacity:.55;transition:transform .5s}
+.card:hover .card-media::before{transform:scale(1.08)}
+.card-media svg{position:relative;width:62%;height:auto;transition:transform .5s}
+.card:hover .card-media svg{transform:rotate(-4deg) scale(1.04)}
+.card-media img.photo{position:relative;max-width:76%;max-height:80%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 18px 16px rgba(33,54,58,.25));transition:transform .5s}
+.card:hover .card-media img.photo{transform:scale(1.05)}
+.item-thumb img{max-width:80%;max-height:80%;object-fit:contain}
+.card-media.deluxe{background:var(--ink)}
+.card-media.deluxe::before{background:var(--ink-2);opacity:1}
+.tags{position:absolute;top:14px;left:14px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{background:var(--paper);border-radius:999px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.3em .8em;font-weight:500}
+.tag.dark{background:var(--ink);color:var(--celeste-2)}
+.card-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-cat{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--wood)}
+.card h3{font-family:var(--f-title);font-weight:400;font-size:1.3rem;letter-spacing:.04em;margin:0;line-height:1.2}
+.card p{margin:0;font-size:.92rem;color:var(--ink-2)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:14px}
+.price{font-family:var(--f-accent);font-style:italic;font-size:1.15rem}
+.add{width:44px;height:44px;border-radius:50%;border:var(--line) solid var(--ink);background:none;display:grid;place-items:center;transition:.25s}
+.add:hover{background:var(--ink);color:var(--paper)}
+.add.ok{background:var(--celeste);border-color:var(--celeste)}
+.add svg{width:18px;height:18px}
+.link-perso{background:none;border:0;padding:0;font-size:.85rem;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- personalizador ---------- */
+.perso{background:var(--celeste);position:relative;overflow:hidden}
+.perso .sprig-bg{position:absolute;width:180px;opacity:.5;pointer-events:none}
+.perso-grid{display:grid;grid-template-columns:1fr;max-width:660px;margin-inline:auto;position:relative}
+.preview{background:var(--paper);border-radius:50%;aspect-ratio:1;display:grid;place-items:center;position:relative;max-width:500px;width:100%;justify-self:center;box-shadow:0 30px 60px -30px rgba(33,54,58,.45)}
+.preview::after{content:"";position:absolute;inset:4%;border-radius:50%;border:1px dashed rgba(33,54,58,.35)}
+.preview svg{width:70%;height:auto}
+.preview-note{position:absolute;bottom:9%;left:0;right:0;text-align:center;font-family:var(--f-accent);font-style:italic;font-size:1rem;color:var(--ink-2)}
+.form{background:var(--paper);border-radius:var(--r);padding:clamp(22px,3vw,34px);display:grid;gap:22px}
+.field label,.field .lbl{display:block;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px;color:var(--ink-2)}
+.field input[type=text],.field textarea{width:100%;border:1px solid rgba(33,54,58,.3);border-radius:12px;padding:.8em 1em;background:#fff;font-size:1rem}
+.field input[type=text]:focus,.field textarea:focus{outline:none;border-color:var(--ink)}
+.counter{float:right;font-size:.75rem;letter-spacing:.05em;color:var(--ink-2);margin-top:-30px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:1px solid rgba(33,54,58,.3);background:#fff;border-radius:12px;padding:.55em 1em;font-size:.9rem;transition:.2s}
+.opt[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.opt.f-script{font-family:"Great Vibes",cursive;font-size:1.15rem;padding:.35em 1em}
+.opt.f-clasica{font-family:var(--f-title)}
+.opt.f-imprenta{font-family:var(--f-body);font-weight:600;letter-spacing:.12em}
+.opt svg{width:20px;height:20px;vertical-align:-4px}
+.opt[aria-pressed="true"] svg{stroke:var(--paper)}
+
+/* ---------- pasos ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+.step{border-top:1px solid var(--ink);padding-top:22px;counter-increment:s}
+.step::before{content:"0" counter(s);font-family:var(--f-accent);font-style:italic;font-size:2.4rem;color:var(--wood);line-height:1}
+.step h3{font-family:var(--f-title);font-weight:400;font-size:1.2rem;letter-spacing:.05em;margin:.5em 0 .3em}
+.step p{margin:0;font-size:.93rem;color:var(--ink-2)}
+
+/* ---------- empresas ---------- */
+.biz{background:var(--ink);color:var(--paper)}
+.biz .eyebrow{color:var(--celeste)}
+.biz .lead{color:rgba(248,245,239,.75)}
+.biz-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.biz-list{list-style:none;padding:0;margin:28px 0 34px;display:grid;gap:14px}
+.biz-list li{display:flex;gap:14px;align-items:flex-start}
+.biz-list li::before{content:"✿";color:var(--celeste);flex:none}
+.biz-art{position:relative;border-radius:var(--r);background:var(--ink-2);aspect-ratio:4/3.4;display:grid;place-items:center;overflow:hidden}
+.biz-art svg{width:78%}
+
+/* ---------- curado ---------- */
+.cure-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+.cure-card{background:var(--celeste-soft);border-radius:var(--r);padding:34px;position:sticky;top:100px}
+.cure-card svg{width:56%;margin:0 auto 10px;display:block}
+.cure-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.cure-list li{display:grid;grid-template-columns:70px 1fr;gap:20px;padding:24px 0;border-bottom:1px solid rgba(33,54,58,.15)}
+.cure-list li:first-child{border-top:1px solid rgba(33,54,58,.15)}
+.cure-list .n{font-family:var(--f-title);font-size:2.2rem;color:var(--celeste);-webkit-text-stroke:1px var(--ink);line-height:1}
+.cure-list h3{font-family:var(--f-title);font-weight:400;font-size:1.15rem;letter-spacing:.05em;margin:0 0 4px}
+.cure-list p{margin:0;color:var(--ink-2);font-size:.95rem}
+
+/* ---------- comunidad ---------- */
+.ig-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.ig-tile{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;text-decoration:none;position:relative;overflow:hidden}
+.ig-tile svg{width:58%}
+.ig-tile:nth-child(odd){background:var(--celeste)}
+.ig-tile:nth-child(even){background:var(--cream)}
+.ig-tile:nth-child(3n){background:var(--ink)}
+.ig-tile .ov{position:absolute;inset:0;background:rgba(33,54,58,.75);color:var(--paper);display:grid;place-items:center;opacity:0;transition:.3s;font-family:var(--f-accent);font-style:italic;font-size:1.1rem}
+.ig-tile:hover .ov{opacity:1}
+.highlights{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;margin-top:44px}
+.hl{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.82rem;text-decoration:none}
+.hl i{width:72px;height:72px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;background:var(--celeste-soft);font-style:normal}
+.hl i svg{width:60%}
+
+/* ---------- faq ---------- */
+.faq{max-width:820px;margin:0 auto}
+.faq details{border-bottom:1px solid rgba(33,54,58,.2)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 0;display:flex;justify-content:space-between;gap:20px;font-family:var(--f-title);font-size:1.12rem;letter-spacing:.04em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--f-body);font-size:1.5rem;line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 22px;color:var(--ink-2);max-width:65ch}
+
+/* ---------- contacto / footer ---------- */
+.cta-final{text-align:center;padding:clamp(70px,10vw,120px) 0;background:var(--celeste-soft);position:relative;overflow:hidden}
+.cta-final img{width:150px;margin:0 auto 18px}
+.cta-final .h-sec{max-width:16ch;margin-inline:auto}
+.cta-final .hero-ctas{justify-content:center;margin-bottom:0}
+footer.site{background:var(--ink);color:rgba(248,245,239,.75);padding:56px 0 30px;font-size:.9rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.foot-grid h4{font-family:var(--f-title);font-weight:400;color:var(--paper);letter-spacing:.2em;text-transform:uppercase;font-size:.85rem;margin:0 0 14px}
+.foot-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.foot-grid a{text-decoration:none}
+.foot-grid a:hover{color:var(--celeste)}
+.foot-brand{display:flex;gap:16px;align-items:center}
+.foot-brand img{width:72px}
+.foot-bottom{margin-top:44px;padding-top:22px;border-top:1px solid rgba(248,245,239,.15);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.8rem}
+
+/* ---------- pedido (drawer) ---------- */
+.scrim{position:fixed;inset:0;background:rgba(33,54,58,.45);opacity:0;pointer-events:none;transition:.3s;z-index:90}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(430px,100%);background:var(--paper);z-index:100;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+body.open-bag .scrim{opacity:1;pointer-events:auto}
+body.open-bag .drawer{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid rgba(33,54,58,.15)}
+.drawer-head h2{font-family:var(--f-title);font-weight:400;letter-spacing:.14em;text-transform:uppercase;font-size:1.1rem;margin:0}
+.x{background:none;border:0;font-size:1.6rem;line-height:1;padding:4px 8px}
+.drawer-items{flex:1;overflow:auto;padding:10px 24px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(33,54,58,.1)}
+.item-thumb{width:64px;height:64px;border-radius:12px;background:var(--celeste-soft);display:grid;place-items:center}
+.item-thumb svg{width:70%}
+.item h4{margin:0;font-family:var(--f-title);font-weight:400;font-size:1rem;letter-spacing:.03em}
+.item small{display:block;color:var(--ink-2);font-size:.8rem;line-height:1.35}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid rgba(33,54,58,.3);background:#fff;line-height:1}
+.empty{text-align:center;padding:50px 10px;color:var(--ink-2)}
+.empty svg{width:90px;margin:0 auto 12px;opacity:.6}
+.drawer-foot{padding:20px 24px 26px;border-top:1px solid rgba(33,54,58,.15);display:grid;gap:12px}
+.drawer-foot textarea{width:100%;border:1px solid rgba(33,54,58,.3);border-radius:12px;padding:.7em .9em;resize:vertical;min-height:70px;background:#fff}
+.drawer-foot .btn{justify-content:center}
+.drawer-foot p{margin:0;font-size:.8rem;color:var(--ink-2);text-align:center}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);background:var(--ink);color:var(--paper);padding:.8em 1.4em;border-radius:999px;font-size:.9rem;z-index:120;transition:transform .35s;display:flex;gap:10px;align-items:center}
+.toast.show{transform:translate(-50%,0)}
+.toast::before{content:"✿";color:var(--celeste)}
+
+.boceto{position:fixed;left:16px;bottom:16px;z-index:60;background:var(--paper);border:1px solid var(--ink);border-radius:999px;padding:.45em 1em;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 8px 20px rgba(33,54,58,.15)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .hero-grid,.perso-grid,.biz-grid,.cure-grid{grid-template-columns:1fr}
+  .hero-art{max-width:440px;order:-1}
+  .steps{grid-template-columns:1fr 1fr}
+  .ig-grid{grid-template-columns:repeat(3,1fr)}
+  .cure-card{position:static}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-grid > :first-child{grid-column:1/-1}
+}
+@media (max-width:820px){
+  .nav ul{display:none;position:absolute;top:74px;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;padding:8px 18px 18px;border-bottom:1px solid rgba(33,54,58,.15)}
+  .nav ul.open{display:flex}
+  .nav ul a{display:block;padding:12px 0}
+  .menu-btn{display:block}
+  .bag-btn .lbl{display:none}
+  .brand b small{display:none}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:1fr}
+  .hero-facts{gap:22px}
+  .badge-spin{width:96px;height:96px}
+  .badge-spin .in{font-size:.85rem}
+  .boceto{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar" aria-label="Avisos">
+  <div class="topbar-track" aria-hidden="true">
+    <span>Envíos a todo el país 🇦🇷</span><span>Mates personalizados con nombres, frases o símbolos</span><span>Regalos empresariales</span><span>Atención con cita previa</span>
+    <span>Envíos a todo el país 🇦🇷</span><span>Mates personalizados con nombres, frases o símbolos</span><span>Regalos empresariales</span><span>Atención con cita previa</span>
+  </div>
+  <p class="sr-only">Envíos a todo el país. Regalos empresariales. Atención con cita previa.</p>
+</div>
+
+<header class="site">
+  <nav class="wrap nav" aria-label="Principal">
+    <a class="brand" href="#inicio">
+      <img src="assets/logo.png" alt="Logo de Mate Luego Existo">
+      <b>Mate luego existo<small>Mates personalizados</small></b>
+    </a>
+    <ul id="menu">
+      <li><a href="#catalogo">Catálogo</a></li>
+      <li><a href="#personaliza">Personalizá</a></li>
+      <li><a href="#empresas">Empresas</a></li>
+      <li><a href="#curado">Curado</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div style="display:flex;gap:6px;align-items:center">
+      <button class="bag-btn" id="bagBtn" aria-label="Abrir mi pedido">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="lbl">Mi pedido</span><span class="bag-count" id="bagCount">0</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div class="rv">
+      <span class="eyebrow">Mates personalizados · Argentina</span>
+      <h1>Mate, luego existo.<em>un mate que lleva tu nombre</em></h1>
+      <p class="lead">Grabamos nombres, frases o símbolos especiales en mates, bombillas y termos. Para regalar, para regalarte y para que tu equipo matee con tu marca.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-ink" href="#catalogo">Ver catálogo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#personaliza">Diseñá el tuyo</a>
+      </div>
+      <div class="hero-facts">
+        <div><strong>+25 mil</strong>personas nos siguen</div>
+        <div><strong>Todo el país</strong>enviamos tu pedido</div>
+        <div><strong>A medida</strong>regalos empresariales</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>Imperiales</span><span>Camioneros</span><span>Torpedos</span><span>Mate galleta</span><span>Mate ranchero</span><span>Línea deluxe</span><span>Bombillas</span><span>Termos</span><span>Regalos</span>
+    <span>Imperiales</span><span>Camioneros</span><span>Torpedos</span><span>Mate galleta</span><span>Mate ranchero</span><span>Línea deluxe</span><span>Bombillas</span><span>Termos</span><span>Regalos</span>
+  </div>
+</div>
+
+<!-- CATÁLOGO -->
+<section class="sec" id="catalogo">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="eyebrow">Catálogo</span>
+        <h2 class="h-sec">Elegí tu <em>compañero</em></h2>
+        <p class="lead">Todos los mates se pueden personalizar. Sumá lo que te guste a tu pedido y lo coordinamos por mensaje.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar productos" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- PERSONALIZADOR -->
+<section class="sec perso" id="personaliza">
+  <svg class="sprig-bg" data-art="sprig" viewBox="0 0 100 220" style="left:-30px;bottom:-30px" aria-hidden="true"></svg>
+  <svg class="sprig-bg" data-art="sprig" viewBox="0 0 100 220" style="right:-20px;top:-20px;transform:scaleX(-1) rotate(180deg)" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div class="rv" style="text-align:center;margin-bottom:46px">
+      <span class="eyebrow">Personalizá</span>
+      <h2 class="h-sec">Diseñá <em>tu mate</em></h2>
+      <p class="lead" style="margin-inline:auto">Elegí el modelo, escribí tu nombre o frase y sumá un símbolo. Antes de grabar te mandamos el boceto final para aprobar.</p>
+    </div>
+    <div class="perso-grid">
+      <form class="form rv" id="persoForm" onsubmit="return false">
+        <div class="field">
+          <span class="lbl">1 · Modelo</span>
+          <div class="opts" id="optModel"></div>
+        </div>
+        <div class="field">
+          <label for="txt">2 · Nombre o frase</label>
+          <input type="text" id="txt" maxlength="18" value="Sofi" autocomplete="off">
+          <span class="counter" id="cnt">4/18</span>
+        </div>
+        <div class="field">
+          <span class="lbl">3 · Tipografía</span>
+          <div class="opts" id="optFont">
+            <button type="button" class="opt f-script" data-v="script" aria-pressed="true">Manuscrita</button>
+            <button type="button" class="opt f-clasica" data-v="clasica" aria-pressed="false">Clásica</button>
+            <button type="button" class="opt f-imprenta" data-v="imprenta" aria-pressed="false">IMPRENTA</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lbl">4 · Símbolo</span>
+          <div class="opts" id="optSym"></div>
+        </div>
+        <button type="button" class="btn btn-ink" id="persoAdd" style="justify-content:center">Sumar este diseño a mi pedido</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="sec" id="como">
+  <div class="wrap">
+    <div class="rv" style="margin-bottom:40px">
+      <span class="eyebrow">Cómo funciona</span>
+      <h2 class="h-sec">De tu idea <em>a tu mesa</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3>Elegí</h3><p>Mirá el catálogo y sumá a tu pedido los mates, bombillas o termos que te gusten.</p></div>
+      <div class="step rv"><h3>Contanos</h3><p>Nombre, frase, fecha o dibujo: decinos qué querés grabar en cada pieza.</p></div>
+      <div class="step rv"><h3>Aprobá</h3><p>Te mandamos el boceto del grabado para que lo veas antes de hacerlo.</p></div>
+      <div class="step rv"><h3>Recibí</h3><p>Lo preparamos con cuidado y lo enviamos a cualquier punto del país.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EMPRESAS -->
+<section class="sec biz" id="empresas">
+  <div class="wrap biz-grid">
+    <div class="rv">
+      <span class="eyebrow">Regalos empresariales</span>
+      <h2 class="h-sec">Tu marca, <em>en cada ronda</em></h2>
+      <p class="lead">Kits con el logo de tu empresa para equipos, clientes, eventos y fin de año. Un regalo que se usa todos los días.</p>
+      <ul class="biz-list">
+        <li>Grabado de logo e iniciales en mates, bombillas y termos</li>
+        <li>Cajas de presentación listas para entregar</li>
+        <li>Pedidos por cantidad, con envío a todo el país</li>
+        <li>Te asesoramos para armar el kit según tu presupuesto</li>
+      </ul>
+      <a class="btn btn-celeste" href="#" data-contact="Hola! Quiero cotizar regalos empresariales.">Pedir cotización
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="biz-art rv" aria-hidden="true"><svg data-art="giftBox" viewBox="0 0 240 200"></svg></div>
+  </div>
+</section>
+
+<!-- CURADO -->
+<section class="sec" id="curado">
+  <div class="wrap cure-grid">
+    <div class="cure-card rv">
+      <svg data-art="imperial" viewBox="0 0 200 230" aria-hidden="true"></svg>
+      <span class="eyebrow">Guía rápida</span>
+      <h2 class="h-sec" style="font-size:clamp(1.8rem,3.4vw,2.6rem)">Cómo curar <em>tu mate</em></h2>
+      <p style="margin:0;color:var(--ink-2)">Un buen curado le da sabor y hace que tu mate dure muchísimo más. ¿Dudas? Escribinos y te guiamos.</p>
+    </div>
+    <ol class="cure-list">
+      <li class="rv"><span class="n">01</span><div><h3>Llenalo con yerba usada</h3><p>Cargá el mate con yerba ya usada y humedecela con agua caliente, nunca hirviendo.</p></div></li>
+      <li class="rv"><span class="n">02</span><div><h3>Dejalo reposar 24 horas</h3><p>Completá con agua si la absorbe. Así la madera o la calabaza se impregnan de a poco.</p></div></li>
+      <li class="rv"><span class="n">03</span><div><h3>Vaciá y raspá suave</h3><p>Sacá la yerba y raspá con una cuchara las paredes internas, sin apretar fuerte.</p></div></li>
+      <li class="rv"><span class="n">04</span><div><h3>Repetí y dejalo secar</h3><p>Hacelo dos o tres veces. Después de cada uso, vacialo y dejalo secar boca arriba.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- COMUNIDAD -->
+<section class="sec" style="padding-top:0" id="comunidad">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="eyebrow">@mateluegoexistoo</span>
+        <h2 class="h-sec">Clientas <em>que sí</em></h2>
+        <p class="lead">Más de 25 mil personas ya matean con nosotras. Mirá los trabajos, las novedades y lo que nos mandan nuestras clientas.</p>
+      </div>
+      <a class="btn btn-ghost" href="https://www.instagram.com/mateluegoexistoo/" target="_blank" rel="noopener">Seguinos en Instagram</a>
+    </div>
+    <div class="ig-grid" id="igGrid"></div>
+    <div class="highlights" id="highlights"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" style="background:var(--cream)" id="faq">
+  <div class="wrap">
+    <div class="rv" style="text-align:center;margin-bottom:34px">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2 class="h-sec">Todo lo que <em>querés saber</em></h2>
+    </div>
+    <div class="faq rv">
+      <details><summary>¿Hacen envíos?</summary><p>Sí, enviamos a todo el país. Cuando confirmás el pedido te pasamos las opciones y el costo según tu localidad.</p></details>
+      <details><summary>¿Qué se puede grabar?</summary><p>Nombres, frases, fechas, iniciales, símbolos o el logo de tu empresa. Si tenés una idea especial, mandanos una referencia y lo vemos juntos.</p></details>
+      <details><summary>¿Puedo ver el diseño antes?</summary><p>Siempre. Antes de grabar te mandamos el boceto para que lo apruebes o nos pidas cambios.</p></details>
+      <details><summary>¿Cómo consulto precios?</summary><p>Escribinos por mensaje con lo que te gustó (o mandanos tu pedido armado desde esta web) y te respondemos con precios y tiempos.</p></details>
+      <details><summary>¿Puedo ir a retirar?</summary><p>Sí, trabajamos con atención con cita previa. Coordinamos día y horario por mensaje.</p></details>
+      <details><summary>¿Hacen pedidos para empresas o eventos?</summary><p>Sí, armamos regalos empresariales por cantidad, con logo grabado y caja de presentación.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="contacto">
+  <div class="wrap rv">
+    <img src="assets/logo.png" alt="">
+    <h2 class="h-sec">¿Arrancamos <em>tu mate</em>?</h2>
+    <p class="lead" style="margin-inline:auto">Contanos qué tenés en mente y te ayudamos a armarlo. Respondemos por mensaje.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-ink" href="#" data-contact="Hola! Vi la web y quiero consultar por un mate personalizado.">Escribinos</a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/mateluegoexistoo/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand"><img src="assets/logo.png" alt=""><div><strong style="color:var(--paper);font-family:var(--f-title);font-weight:400;letter-spacing:.2em;text-transform:uppercase">Mate luego existo</strong><br>Mates personalizados y mucho más.<br>Envíos a todo el país 🇦🇷</div></div>
+      <div><h4>Tienda</h4><ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#personaliza">Personalizá</a></li><li><a href="#empresas">Regalos empresariales</a></li><li><a href="#curado">Cómo curar tu mate</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="https://www.instagram.com/mateluegoexistoo/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.threads.com/@mateluegoexistoo" target="_blank" rel="noopener">Threads</a></li><li><a href="#" data-contact="Hola! Quiero hacer una consulta.">Enviar mensaje</a></li><li>Atención con cita previa</li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="yr"></span> Mate Luego Existo</span><span>Hecho con mate y paciencia</span></div>
+  </div>
+</footer>
+
+<!-- PEDIDO -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Mi pedido" aria-hidden="true">
+  <div class="drawer-head"><h2>Mi pedido</h2><button class="x" id="closeBag" aria-label="Cerrar">×</button></div>
+  <div class="drawer-items" id="items"></div>
+  <div class="drawer-foot">
+    <label for="note" class="sr-only">Nota para el pedido</label>
+    <textarea id="note" placeholder="¿Algo más? Nombres a grabar, fecha que lo necesitás, localidad de envío…"></textarea>
+    <button class="btn btn-ink" id="sendOrder">Enviar pedido</button>
+    <p id="sendHint">Te respondemos con precio, tiempos y costo de envío.</p>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="boceto">Boceto · propuesta de diseño</div>
+
+<script>
+/* =========================================================
+   CONFIG — datos del negocio. Completar con los reales.
+   ========================================================= */
+const CONFIG = {
+  instagram: "mateluegoexistoo",
+  whatsapp: "",            // ej: "5492915555555" (sin + ni espacios). Vacío = se usa Instagram DM
+};
+
+/* Productos tomados de lo que muestra el Instagram.
+   price: null = "Consultar precio" (el negocio cotiza por mensaje). */
+const PRODUCTS = [
+  {id:"imperial",  name:"Imperial Cincelado",   cat:"imperiales", art:"imperial",  tags:["Personalizable"], desc:"Madera con virola de alpaca cincelada y bombilla pico de loro. El clásico para grabar un nombre.", price:null, img:"assets/productos/imperial.png"},
+  {id:"imperial-negro", name:"Imperial Negro",  cat:"imperiales", art:"imperialBlack", tags:["Personalizable"], desc:"Terminación negra con virola de alpaca cincelada y pie. Sobrio y elegante.", price:null},
+  {id:"camionero-pampa", name:"Camionero Guarda Pampa", cat:"camioneros", art:"camionero", tags:["Personalizable"], desc:"Madera veteada con virola ancha de guarda pampa. Boca grande para matear en serio.", price:null, img:"assets/productos/camionero-pampa.png"},
+  {id:"camionero", name:"Camionero Clásico",    cat:"camioneros", art:"camionero", tags:["Personalizable"], desc:"Boca ancha y virola gruesa lisa, ideal para grabar un nombre bien grande.", price:null},
+  {id:"torpedo",   name:"Torpedo de Algarrobo", cat:"torpedos",   art:"torpedo",   tags:["Personalizable"], desc:"Silueta torpedo con pie, virola lisa de acero y bombilla. Liviano y cómodo en la mano.", price:null, img:"assets/productos/torpedo.png"},
+  {id:"torpedo-guarda", name:"Torpedo con Guarda", cat:"torpedos", art:"torpedoGuarda", tags:["Personalizable"], desc:"La misma silueta torpedo con virola de guarda tejida. Un toque más criollo.", price:null},
+  {id:"imperial-liso", name:"Imperial Virola Lisa", cat:"imperiales", art:"imperialLiso", tags:["Personalizable"], desc:"Calabaza de madera con virola lisa y pie de alpaca. Ideal para grabar nombres y fechas.", price:null},
+  {id:"camionero-cincelado", name:"Camionero Cincelado", cat:"camioneros", art:"camioneroCincelado", tags:["Personalizable"], desc:"Boca ancha con virola de alpaca cincelada a mano. Un clásico con detalle.", price:null},
+  {id:"camionero-negro", name:"Camionero Negro Pampa", cat:"camioneros", art:"camioneroNegro", tags:["Personalizable"], desc:"Terminación negra con guarda pampa en la virola. Bien criollo.", price:null},
+  {id:"torpedo-negro", name:"Torpedo Negro", cat:"torpedos", art:"torpedoNegro", tags:["Personalizable"], desc:"Silueta torpedo en negro con virola cincelada y pie de alpaca.", price:null},
+  {id:"torpedo-madera", name:"Torpedo de Madera", cat:"torpedos", art:"torpedoMadera", tags:["Personalizable"], desc:"Torpedo de madera torneada con virola lisa. Liviano y cómodo en la mano.", price:null},
+  {id:"galleta",   name:"Mate Galleta",         cat:"clasicos",   art:"galleta",   tags:["Personalizable"], desc:"Forrado en cuero con costura a mano. Tradición en la mano.", price:null},
+  {id:"ranchero",  name:"Mate Ranchero",        cat:"clasicos",   art:"ranchero",  tags:["Personalizable"], desc:"Con base de cuero y detalles rústicos. Bien de campo.", price:null},
+  {id:"deluxe",    name:"Línea Deluxe",         cat:"deluxe",     art:"deluxe",    tags:["Deluxe","Personalizable"], desc:"Nuestra línea premium, con terminaciones especiales para regalos únicos.", price:null, dark:true},
+  {id:"bombilla",  name:"Bombillones de alpaca", cat:"bombillas", art:"bombilla",  tags:["Alpaca"], desc:"Bombillones de alpaca con detalles en dorado y colores. Se pueden grabar con iniciales.", price:null, img:"assets/productos/bombillas.png"},
+  {id:"termo",     name:"Mate + Termo grabado", cat:"termos",     art:"termo",     tags:["Personalizable"], desc:"Termo y mate con tu diseño grabado: tu equipo, tu ídolo, un nombre o un logo.", price:null, img:"assets/productos/combo.png"},
+  {id:"kit",       name:"Kit Regalo",           cat:"regalos",    art:"giftBox",   tags:["Ideal regalo"], desc:"Mate + bombilla en caja de presentación con interior de raso. Listo para regalar.", price:null, img:"assets/productos/kit.png"},
+];
+const CATS = [["todos","Todos"],["imperiales","Imperiales"],["camioneros","Camioneros"],["torpedos","Torpedos"],["clasicos","Galleta y ranchero"],["deluxe","Línea Deluxe"],["bombillas","Bombillas"],["termos","Termos"],["regalos","Regalos"]];
+
+/* =========================================================
+   Ilustraciones (line art, en el estilo del logo)
+   ========================================================= */
+const INK="#21363A";
+const S=`stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;
+const s=`stroke="${INK}" stroke-width="1.3" stroke-linecap="round"`;
+function bombillaIn(x1=118,y1=52,x2=150,y2=6){
+  return `<path d="M${x1} ${y1} L${x2} ${y2}" ${S} fill="none"/>
+  <path d="M${x2} ${y2} q6 -2 9 2" ${S} fill="none"/>
+  <rect x="${x1-5}" y="${y1-10}" width="9" height="7" rx="1.5" transform="rotate(35 ${x1} ${y1-6})" fill="#fff" ${s}/>`;
+}
+function virola(x,y,w,h,fill="#f4f1ea"){
+  let zig="";for(let i=x+6;i<x+w-6;i+=8){zig+=`M${i} ${y+h/2+3} l4 -6 l4 6 `}
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${fill}" ${S}/>
+  <path d="M${x+3} ${y+4}H${x+w-3}M${x+3} ${y+h-4}H${x+w-3}" ${s} fill="none"/>
+  <path d="${zig}" ${s} fill="none"/>`;
+}
+const BODY_IMP="M66 66 C40 104 44 178 82 200 L118 200 C156 178 160 104 134 66 Z";
+/* ---------- motor de dibujo de mates ---------- */
+const MDEFS=`<defs>
+<linearGradient id="mWood" x1="0" x2="1"><stop offset="0" stop-color="#4E2F17"/><stop offset=".3" stop-color="#B57A47"/><stop offset=".5" stop-color="#A3683B"/><stop offset="1" stop-color="#4A2C15"/></linearGradient>
+<linearGradient id="mBlack" x1="0" x2="1"><stop offset="0" stop-color="#121516"/><stop offset=".3" stop-color="#4b5457"/><stop offset=".55" stop-color="#262c2e"/><stop offset="1" stop-color="#0e1011"/></linearGradient>
+<linearGradient id="mLeather" x1="0" x2="1"><stop offset="0" stop-color="#3a2212"/><stop offset=".3" stop-color="#8b5a35"/><stop offset=".55" stop-color="#6d4326"/><stop offset="1" stop-color="#2f1b0d"/></linearGradient>
+<linearGradient id="mMetal" x1="0" x2="1"><stop offset="0" stop-color="#6f797d"/><stop offset=".28" stop-color="#f5f7f7"/><stop offset=".5" stop-color="#aab3b6"/><stop offset=".72" stop-color="#e6eaeb"/><stop offset="1" stop-color="#667074"/></linearGradient>
+<linearGradient id="mGold" x1="0" x2="1"><stop offset="0" stop-color="#7a5a22"/><stop offset=".28" stop-color="#f3e1a6"/><stop offset=".55" stop-color="#c19a52"/><stop offset=".75" stop-color="#ead08a"/><stop offset="1" stop-color="#6e5020"/></linearGradient>
+<radialGradient id="mYerba" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#a7b56e"/><stop offset="1" stop-color="#55632c"/></radialGradient>
+</defs>`;
+const GEO={
+  imperial:{lip:[100,60,39,9], mouth:[100,60,32,6.2],
+    vir:"M61 60 C61 72 60 80 58 88 Q100 101 142 88 C140 80 139 72 139 60 Z", virEdge:"M59 84 Q100 97 141 84", band:[64,136,70,80],
+    body:"M59 86 C42 106 36 146 50 174 C59 189 72 196 83 199 L117 199 C128 196 141 189 150 174 C164 146 158 106 141 86 Z",
+    grain:["M78 96 C66 132 72 170 90 198","M103 98 C97 134 102 170 110 198","M126 96 C136 132 130 170 118 198"],
+    hl:"M68 106 C56 132 58 160 72 182", base:"M73 195 Q100 204 127 195 L133 214 Q100 224 67 214 Z", baseLine:"M70 205 Q100 214 130 205",
+    bomb:[113,60,148,12]},
+  camionero:{lip:[100,56,48,10], mouth:[100,56,41,7.2],
+    vir:"M52 56 L50 86 Q100 100 150 86 L148 56 Z", virEdge:"M51 80 Q100 94 149 80", band:[54,146,64,76],
+    body:"M51 84 C40 108 39 158 50 184 C57 198 76 204 100 204 C124 204 143 198 150 184 C161 158 160 108 149 84 Z",
+    grain:["M72 94 C60 130 66 172 86 202","M100 98 C96 136 98 172 100 204","M128 94 C140 130 134 172 114 202"],
+    hl:"M60 102 C52 130 54 162 64 184", shadow:[100,210,46,5], bomb:[118,54,158,4], thick:true},
+  torpedo:{lip:[100,48,31,7.5], mouth:[100,48,25,5.4],
+    vir:"M69 48 L70 68 Q100 78 130 68 L131 48 Z", virEdge:"M70 64 Q100 74 130 64", band:[72,128,54,62],
+    body:"M70 66 C60 98 64 142 78 176 C86 194 93 203 100 203 C107 203 114 194 122 176 C136 142 140 98 130 66 Z",
+    stitch:["M77 76 C69 104 72 142 84 172 C90 186 95 194 100 196","M123 76 C131 104 128 142 116 172 C110 186 105 194 100 196"], seam:"M100 80 V198",
+    hl:"M77 84 C70 110 72 140 82 166", base:"M86 198 Q100 205 114 198 L118 214 Q100 221 82 214 Z", baseLine:"M84 206 Q100 212 116 206",
+    bomb:[110,46,140,2]},
+  galleta:{lip:[100,92,46,10], mouth:[100,92,39,7],
+    vir:"M55 92 L54 104 Q100 117 146 104 L145 92 Z", virEdge:"M54 102 Q100 115 146 102", band:[58,142,96,102],
+    body:"M54 104 C30 126 34 176 64 194 C78 202 90 204 100 204 C110 204 122 202 136 194 C166 176 170 126 146 104 Z",
+    stitch:["M60 116 C44 138 48 174 72 188 C82 194 92 196 100 196","M140 116 C156 138 152 174 128 188 C118 194 108 196 100 196"], seam:"M100 116 V200",
+    hl:"M64 122 C52 144 56 170 72 184", shadow:[100,210,48,5], bomb:[114,90,150,38]}
+};
+function BOMB(x1,y1,x2,y2,thick,line){
+  const d=`M${x1} ${y1} L${x2} ${y2} q4 -6 14 -5`;
+  return `<path d="${d}" fill="none" stroke="${line}" stroke-width="${thick?7.5:6}" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="${d}" fill="none" stroke="#d9dfe0" stroke-width="${thick?4.6:3.4}" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M${x1+1} ${y1-3} L${x2+1} ${y2+2}" fill="none" stroke="#fff" stroke-width="1" stroke-opacity=".9"/>`;
+}
+function MATE({shape,mat,vir,base=false,metal="metal",line=INK}){
+  const g=GEO[shape], M=metal==="gold"?"url(#mGold)":"url(#mMetal)";
+  const fill={wood:"url(#mWood)",black:"url(#mBlack)",leather:"url(#mLeather)"}[mat];
+  const L=`stroke="${line}" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"`;
+  const [lx,ly,lrx,lry]=g.lip, [mx,my,mrx,mry]=g.mouth, [b0,b1,v0,v1]=g.band;
+  let o=MDEFS;
+  if(g.shadow) o+=`<ellipse cx="${g.shadow[0]}" cy="${g.shadow[1]}" rx="${g.shadow[2]}" ry="${g.shadow[3]}" fill="#21363A" opacity=".14"/>`;
+  else o+=`<ellipse cx="100" cy="218" rx="40" ry="5" fill="#21363A" opacity=".14"/>`;
+  if(base&&g.base) o+=`<path d="${g.base}" fill="${M}" ${L}/><path d="${g.baseLine}" fill="none" stroke="${line}" stroke-width=".9" stroke-dasharray="1.5 3"/>`;
+  o+=`<path d="${g.body}" fill="${fill}" ${L}/>`;
+  if(mat==="wood"&&g.grain) o+=g.grain.map(p=>`<path d="${p}" fill="none" stroke="#2b1608" stroke-opacity=".28" stroke-width="1"/>`).join("");
+  if(g.stitch&&mat==="leather") o+=g.stitch.map(p=>`<path d="${p}" fill="none" stroke="#e9d9b8" stroke-opacity=".75" stroke-width="1.1" stroke-dasharray="3 3"/>`).join("")+`<path d="${g.seam}" fill="none" stroke="#e9d9b8" stroke-opacity=".6" stroke-width="1.1" stroke-dasharray="3 3"/>`;
+  o+=`<path d="${g.hl}" fill="none" stroke="#fff" stroke-opacity="${mat==="black"?.18:.32}" stroke-width="6" stroke-linecap="round"/>`;
+  o+=`<path d="${g.vir}" fill="${M}" ${L}/><path d="${g.virEdge}" fill="none" stroke="${line}" stroke-width=".9"/>`;
+  if(vir==="cincelada"){let p="";for(let x=b0+3;x<b1-4;x+=8){p+=`M${x} ${(v0+v1)/2} l4 -4 l4 4 l-4 4z `}
+    o+=`<path d="M${b0} ${v0} H${b1} M${b0} ${v1} H${b1}" stroke="${line}" stroke-width=".7" opacity=".6"/><path d="${p}" fill="none" stroke="${line}" stroke-width=".8" opacity=".7"/>`;}
+  if(vir==="pampa"){let p="";for(let x=b0+2;x<b1-10;x+=11){p+=`M${x} ${v1-1} h3 v-3 h3 v-3 h3 v3 h3 v3 `}
+    o+=`<rect x="${b0}" y="${v0}" width="${b1-b0}" height="${v1-v0}" fill="#1b1f20"/><path d="${p}" fill="none" stroke="#f4f1ea" stroke-width="1"/>`;}
+  o+=`<ellipse cx="${lx}" cy="${ly}" rx="${lrx}" ry="${lry}" fill="${M}" ${L}/>`;
+  o+=`<ellipse cx="${mx}" cy="${my}" rx="${mrx}" ry="${mry}" fill="url(#mYerba)" stroke="${line}" stroke-width="1"/>`;
+  o+=`<g fill="#3f4a1e" opacity=".55"><circle cx="${mx-mrx*.4}" cy="${my-1}" r="1"/><circle cx="${mx+mrx*.1}" cy="${my+2}" r="1.1"/><circle cx="${mx+mrx*.5}" cy="${my-1.5}" r=".9"/><circle cx="${mx-mrx*.1}" cy="${my-2.5}" r=".8"/></g>`;
+  const [x1,y1,x2,y2]=g.bomb; o+=BOMB(x1,y1,x2,y2,g.thick,line);
+  return o;
+}
+const ART = {
+  sprig:()=>`<g fill="none" ${s}>
+    <path d="M52 218 C48 170 56 120 50 58"/>
+    <path d="M50 58 C42 52 38 40 41 26 C46 30 49 34 50 40 C52 32 55 26 60 22 C63 34 60 50 50 58 Z" fill="#fff" fill-opacity=".35"/>
+    <path d="M50 58 C49 48 50 36 50 40"/>
+    <path d="M51 120 C38 112 30 100 28 88 C40 92 48 104 51 120Z"/>
+    <path d="M51 120 C40 110 34 100 28 88"/>
+    <path d="M52 150 C64 140 72 128 74 114 C62 120 54 134 52 150Z"/>
+    <path d="M52 150 C62 136 68 126 74 114"/>
+    <path d="M50 92 C60 84 64 74 66 62 C56 68 51 80 50 92Z"/>
+    <path d="M53 180 C40 172 34 162 32 150 C44 154 51 166 53 180Z"/>
+    <path d="M51 96 C62 98 72 92 78 82"/>
+    <path d="M78 82 C72 78 70 70 72 62 C76 66 78 70 79 74 C81 70 84 66 88 64 C88 72 85 78 78 82Z" fill="#fff" fill-opacity=".35"/>
+    <path d="M51 130 C40 132 30 128 22 118"/>
+    <circle cx="20" cy="114" r="5" fill="#fff" fill-opacity=".35"/>
+  </g>`,
+  /* ---- mates: dibujo con volumen (madera, cuero, alpaca) ---- */
+  imperial:()=>MATE({shape:"imperial",mat:"wood",vir:"cincelada",base:true}),
+  imperialWood:()=>MATE({shape:"imperial",mat:"wood",vir:"cincelada",base:true}),
+  imperialBlack:()=>MATE({shape:"imperial",mat:"black",vir:"cincelada",base:true}),
+  camionero:()=>MATE({shape:"camionero",mat:"wood",vir:"lisa"}),
+  torpedo:()=>MATE({shape:"torpedo",mat:"leather",vir:"lisa",base:true}),
+  torpedoGuarda:()=>MATE({shape:"torpedo",mat:"leather",vir:"pampa",base:true}),
+  imperialLiso:()=>MATE({shape:"imperial",mat:"wood",vir:"lisa",base:true}),
+  camioneroCincelado:()=>MATE({shape:"camionero",mat:"wood",vir:"cincelada"}),
+  camioneroNegro:()=>MATE({shape:"camionero",mat:"black",vir:"pampa"}),
+  torpedoNegro:()=>MATE({shape:"torpedo",mat:"black",vir:"cincelada",base:true}),
+  torpedoMadera:()=>MATE({shape:"torpedo",mat:"wood",vir:"lisa",base:true}),
+  galleta:()=>MATE({shape:"galleta",mat:"leather",vir:"lisa"}),
+  ranchero:()=>MATE({shape:"camionero",mat:"leather",vir:"pampa"}),
+  deluxe:()=>MATE({shape:"imperial",mat:"black",vir:"cincelada",base:true,metal:"gold",line:"#E9D9A8"})+
+    `<g fill="#F3E1A6"><path d="M30 44 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"/><path d="M170 112 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/><path d="M34 168 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/></g>`,
+  bombilla:()=>`<g transform="rotate(18 100 115)">
+    <path d="M100 210 V40" ${S}/>
+    <path d="M100 40 C100 22 112 16 124 20" fill="none" ${S}/>
+    <path d="M100 210 V40" stroke="#E7D2B8" stroke-width="4" stroke-linecap="round" opacity=".0"/>
+    <rect x="94" y="60" width="12" height="20" rx="3" fill="#9ACBCE" ${S}/>
+    <rect x="94" y="88" width="12" height="8" rx="2" fill="#f4f1ea" ${S}/>
+    <path d="M88 196 C86 210 92 220 100 220 C108 220 114 210 112 196 Z" fill="#f4f1ea" ${S}/>
+    <path d="M92 204 H108M92 211 H108" ${s}/>
+  </g>
+  <g transform="rotate(-14 100 115)" opacity=".9">
+    <path d="M74 212 V56" ${S}/>
+    <path d="M74 56 C74 42 82 36 92 38" fill="none" ${S}/>
+    <rect x="68" y="72" width="12" height="16" rx="3" fill="#E7B9A3" ${S}/>
+    <path d="M64 200 C62 212 68 220 74 220 C80 220 86 212 84 200 Z" fill="#f4f1ea" ${S}/>
+  </g>`,
+  termo:()=>`<rect x="70" y="40" width="60" height="22" rx="6" fill="#4f6a6e" ${S}/>
+    <rect x="76" y="28" width="48" height="14" rx="4" fill="#f4f1ea" ${S}/>
+    <path d="M66 62 H134 V206 a10 10 0 0 1 -10 10 H76 a10 10 0 0 1 -10 -10Z" fill="#6E8F7A" ${S}/>
+    <path d="M134 74 H150 a8 8 0 0 1 8 8 V170 a8 8 0 0 1 -8 8 H134" fill="none" ${S}/>
+    <path d="M66 190 H134" ${s}/>
+    <rect x="80" y="104" width="40" height="40" rx="4" fill="none" stroke="#f4f1ea" stroke-width="1.3" stroke-dasharray="3 3"/>
+    <path d="M78 76 V176" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>`,
+  giftBox:()=>`<g stroke="#BFE0E2" stroke-width="2" stroke-linejoin="round">
+    <path d="M40 96 L66 14 L196 30 L182 96Z" fill="#3C5357"/>
+    <path d="M58 92 L76 36 L180 48 L170 92" fill="none" stroke-width="1" stroke-dasharray="3 4"/>
+    <path d="M30 96 L120 82 L210 96 L120 112Z" fill="#11191b"/>
+  </g>
+  <g transform="translate(70,18) scale(.5)">${ART.imperial()}</g>
+  <path d="M30 96 L120 112 L210 96 L210 176 L120 196 L30 176Z" fill="#2b3134" stroke="#BFE0E2" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M120 112 V196" stroke="#BFE0E2" stroke-width="2"/>
+  <path d="M30 96 Q75 118 120 112 Q165 118 210 96" fill="none" stroke="#BFE0E2" stroke-width="1" opacity=".5"/>
+  <g transform="translate(150 150)" fill="none" stroke="#BFE0E2" stroke-width="1.2"><circle r="16"/><text y="4" text-anchor="middle" font-family="Marcellus" font-size="8" fill="#BFE0E2" stroke="none" letter-spacing="1">MLE</text></g>`,
+};
+
+function paint(el){const k=el.dataset.art;if(ART[k])el.innerHTML=ART[k]();}
+document.querySelectorAll("[data-art]").forEach(paint);
+
+/* =========================================================
+   Catálogo
+   ========================================================= */
+const $=q=>document.querySelector(q);
+const grid=$("#grid"), filters=$("#filters");
+let activeCat="todos";
+filters.innerHTML=CATS.map(([k,l])=>`<button class="chip" data-cat="${k}" aria-pressed="${k==="todos"}">${l}</button>`).join("");
+filters.addEventListener("click",e=>{
+  const b=e.target.closest(".chip");if(!b)return;
+  activeCat=b.dataset.cat;
+  filters.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));
+  renderGrid();
+});
+const plus=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg>`;
+const check=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+function renderGrid(){
+  const list=PRODUCTS.filter(p=>activeCat==="todos"||p.cat===activeCat).sort((a,b)=>!!b.img-!!a.img);
+  grid.innerHTML=list.map(p=>`
+    <article class="card rv in">
+      <div class="card-media ${p.dark?"deluxe":""}">
+        <div class="tags">${p.tags.map(t=>`<span class="tag ${t==="Deluxe"?"dark":""}">${t}</span>`).join("")}</div>
+        ${p.img?`<img class="photo" src="${p.img}" alt="${p.name}" loading="lazy">`:`<svg viewBox="0 0 ${p.art==="giftBox"?"240 200":"200 230"}" aria-hidden="true">${ART[p.art]()}</svg>`}
+      </div>
+      <div class="card-body">
+        <span class="card-cat">${CATS.find(c=>c[0]===p.cat)[1]}</span>
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="card-foot">
+          <div>
+            <div class="price">${p.price?("$ "+p.price.toLocaleString("es-AR")):"Consultar precio"}</div>
+            ${p.tags.includes("Personalizable")?`<button class="link-perso" data-perso="${p.id}">Personalizar →</button>`:""}
+          </div>
+          <button class="add" data-add="${p.id}" aria-label="Agregar ${p.name} al pedido">${plus}</button>
+        </div>
+      </div>
+    </article>`).join("");
+}
+renderGrid();
+grid.addEventListener("click",e=>{
+  const a=e.target.closest("[data-add]");
+  if(a){addItem({id:a.dataset.add});a.classList.add("ok");a.innerHTML=check;setTimeout(()=>{a.classList.remove("ok");a.innerHTML=plus},1300);return;}
+  const p=e.target.closest("[data-perso]");
+  if(p){const id=({"camionero-pampa":"camionero","torpedo-guarda":"torpedo"})[p.dataset.perso]||p.dataset.perso;const m=MODELS.find(m=>m.id===id)?id:"imperial";state.model=m;syncOpts();drawPreview();$("#personaliza").scrollIntoView();setTimeout(()=>$("#txt").focus({preventScroll:true}),600);}
+});
+
+/* =========================================================
+   Personalizador
+   ========================================================= */
+const MODELS=[{id:"imperial",l:"Imperial"},{id:"imperial-negro",l:"Imperial negro"},{id:"camionero",l:"Camionero"},{id:"torpedo",l:"Torpedo"},{id:"ranchero",l:"Ranchero"},{id:"galleta",l:"Galleta"}];
+const SYMS={
+  ninguno:{l:"Ninguno",d:""},
+  flor:{l:"Flor",d:`<g fill="none" stroke-width="1.4"><path d="M0 14 V-2"/><path d="M0 -2 C-6 -6 -7 -14 -5 -20 C-2 -17 -1 -15 0 -12 C1 -15 2 -17 5 -20 C7 -14 6 -6 0 -2Z"/><path d="M0 8 C-6 6 -9 1 -10 -4 C-4 -2 -1 3 0 8Z"/><path d="M0 4 C6 2 9 -3 10 -8 C4 -6 1 -1 0 4Z"/></g>`},
+  corazon:{l:"Corazón",d:`<path d="M0 10 C-14 0 -12 -12 -5 -12 C-2 -12 0 -9 0 -7 C0 -9 2 -12 5 -12 C12 -12 14 0 0 10Z" fill="none" stroke-width="1.6"/>`},
+  estrella:{l:"Estrella",d:`<path d="M0 -12 L3 -4 L12 -4 L5 2 L8 11 L0 5 L-8 11 L-5 2 L-12 -4 L-3 -4Z" fill="none" stroke-width="1.4"/>`},
+  sol:{l:"Sol",d:`<g fill="none" stroke-width="1.4"><circle r="5"/>${[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return `<path d="M${(8*Math.cos(a)).toFixed(1)} ${(8*Math.sin(a)).toFixed(1)} L${(12*Math.cos(a)).toFixed(1)} ${(12*Math.sin(a)).toFixed(1)}"/>`}).join("")}</g>`},
+};
+const FONTS={script:{f:"Great Vibes",size:30,ls:0},clasica:{f:"Marcellus",size:20,ls:2},imprenta:{f:"Jost",size:17,ls:3,w:600}};
+const state={model:"imperial",text:"Sofi",font:"script",sym:"flor"};
+const optModel=$("#optModel"), optSym=$("#optSym"), optFont=$("#optFont");
+optModel.innerHTML=MODELS.map(m=>`<button type="button" class="opt" data-v="${m.id}">${m.l}</button>`).join("");
+optSym.innerHTML=Object.entries(SYMS).map(([k,v])=>`<button type="button" class="opt" data-v="${k}" aria-label="${v.l}">${v.d?`<svg viewBox="-14 -14 28 28" stroke="${INK}">${v.d}</svg>`:v.l}</button>`).join("");
+function syncOpts(){
+  optModel.querySelectorAll(".opt").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===state.model));
+  optSym.querySelectorAll(".opt").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===state.sym));
+  optFont.querySelectorAll(".opt").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===state.font));
+}
+[[optModel,"model"],[optSym,"sym"],[optFont,"font"]].forEach(([el,key])=>el.addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b)return;state[key]=b.dataset.v;syncOpts();drawPreview();
+}));
+const txt=$("#txt"), cnt=$("#cnt");
+txt.addEventListener("input",()=>{state.text=txt.value;cnt.textContent=`${txt.value.length}/18`;drawPreview();});
+const esc=t=>t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function drawPreview(){
+  if(!document.querySelector("#previewSvg"))return;
+  const artKey={"imperial":"imperialWood","imperial-negro":"imperialBlack","camionero":"camionero","ranchero":"ranchero","galleta":"galleta"}[state.model];
+  const dark=state.model==="imperial-negro";
+  const engrave=dark?"#E9D9A8":"#3a2210";
+  const F=FONTS[state.font];
+  const t=state.text.trim()||" ";
+  let size=F.size; if(t.length>9) size=F.size*Math.max(.55,9/t.length);
+  const cy={galleta:150,ranchero:118,camionero:128}[state.model]||130;
+  const sym=SYMS[state.sym].d;
+  const symY=state.model==="ranchero"?cy-28:cy+30;
+  $("#previewSvg").innerHTML=ART[artKey]()+`
+    <defs><path id="arc" d="M52 ${cy+6} Q100 ${cy-8} 148 ${cy+6}"/>
+    <filter id="eng"><feOffset dx="0" dy=".6"/><feComponentTransfer><feFuncA type="linear" slope=".5"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <text font-family="${F.f}" font-size="${size}" ${F.w?`font-weight="${F.w}"`:""} letter-spacing="${F.ls}" fill="${engrave}" fill-opacity=".9" text-anchor="middle" filter="url(#eng)" ${state.font==="imprenta"?'style="text-transform:uppercase"':""}>
+      <textPath href="#arc" startOffset="50%">${esc(state.font==="imprenta"?t.toUpperCase():t)}</textPath></text>
+    ${sym?`<g transform="translate(100 ${symY}) scale(.95)" stroke="${engrave}" stroke-opacity=".9">${sym}</g>`:""}`;
+}
+syncOpts(); drawPreview();
+document.fonts && document.fonts.ready.then(drawPreview);
+$("#persoAdd").addEventListener("click",()=>{
+  const m=MODELS.find(m=>m.id===state.model);
+  addItem({id:state.model,detail:`Grabado: "${state.text.trim()||"—"}" · ${({script:"Manuscrita",clasica:"Clásica",imprenta:"Imprenta"})[state.font]} · Símbolo: ${SYMS[state.sym].l}`});
+  openBag();
+});
+
+/* =========================================================
+   Pedido
+   ========================================================= */
+let order=[];
+try{order=JSON.parse(localStorage.getItem("mle-order")||"[]")}catch(e){}
+const save=()=>localStorage.setItem("mle-order",JSON.stringify(order));
+function addItem({id,detail=""}){
+  const ex=order.find(o=>o.id===id&&o.detail===detail);
+  if(ex)ex.q++;else order.push({id,detail,q:1});
+  save();renderOrder();
+  const p=PRODUCTS.find(p=>p.id===id);toast(`${p?p.name:"Producto"} sumado a tu pedido`);
+}
+function renderOrder(){
+  const n=order.reduce((a,o)=>a+o.q,0);
+  $("#bagCount").textContent=n;
+  $("#items").innerHTML=order.length?order.map((o,i)=>{
+    const p=PRODUCTS.find(p=>p.id===o.id);
+    return `<div class="item">
+      <div class="item-thumb">${p.img?`<img src="${p.img}" alt="">`:`<svg viewBox="0 0 ${p.art==="giftBox"?"240 200":"200 230"}">${ART[p.art]()}</svg>`}</div>
+      <div><h4>${p.name}</h4><small>${o.detail?esc(o.detail):"Consultar precio"}</small></div>
+      <div class="qty"><button data-q="${i}" data-d="-1" aria-label="Quitar uno">−</button><span>${o.q}</span><button data-q="${i}" data-d="1" aria-label="Sumar uno">+</button></div>
+    </div>`}).join(""):`<div class="empty"><svg viewBox="0 0 200 230">${ART.imperial()}</svg>Tu pedido está vacío.<br>Sumá algo del catálogo ✿</div>`;
+}
+$("#items").addEventListener("click",e=>{
+  const b=e.target.closest("[data-q]");if(!b)return;
+  const o=order[+b.dataset.q];o.q+=+b.dataset.d;if(o.q<=0)order.splice(+b.dataset.q,1);save();renderOrder();
+});
+function orderText(){
+  const lines=order.map(o=>{const p=PRODUCTS.find(p=>p.id===o.id);return `• ${o.q} x ${p.name}${o.detail?` (${o.detail})`:""}`});
+  const note=$("#note").value.trim();
+  return `Hola Mate Luego Existo! 🧉 Quiero consultar por este pedido:\n${lines.join("\n")}${note?`\n\nNota: ${note}`:""}`;
+}
+function contact(msg){
+  if(CONFIG.whatsapp){window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`,"_blank","noopener");return;}
+  navigator.clipboard&&navigator.clipboard.writeText(msg).catch(()=>{});
+  toast("Mensaje copiado: pegalo en el chat de Instagram");
+  setTimeout(()=>window.open(`https://ig.me/m/${CONFIG.instagram}`,"_blank","noopener"),700);
+}
+$("#sendOrder").addEventListener("click",()=>{
+  if(!order.length){toast("Sumá al menos un producto");return;}
+  contact(orderText());
+});
+document.querySelectorAll("[data-contact]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();contact(a.dataset.contact)}));
+$("#sendOrder").textContent=CONFIG.whatsapp?"Enviar pedido por WhatsApp":"Enviar pedido por Instagram";
+
+const body=document.body, drawer=$("#drawer");
+function openBag(){body.classList.add("open-bag");drawer.setAttribute("aria-hidden","false");setTimeout(()=>$("#closeBag").focus(),300)}
+function closeBag(){body.classList.remove("open-bag");drawer.setAttribute("aria-hidden","true")}
+$("#bagBtn").addEventListener("click",openBag);
+$("#closeBag").addEventListener("click",closeBag);
+$("#scrim").addEventListener("click",closeBag);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeBag()});
+renderOrder();
+
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2400)}
+
+/* =========================================================
+   Comunidad (tiles ilustrados que llevan al Instagram)
+   ========================================================= */
+const igArts=["imperial","bombilla","galleta","termo","ranchero","deluxe"];
+$("#igGrid").innerHTML=igArts.map(k=>`<a class="ig-tile" href="https://www.instagram.com/${CONFIG.instagram}/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><svg viewBox="0 0 200 230" aria-hidden="true">${ART[k]()}</svg><span class="ov">ver en Instagram</span></a>`).join("");
+const HLS=[["Clientas que sí","imperial"],["Curado","galleta"],["Atardeceres","sprig"],["Mate ranchero","ranchero"],["Termo Stanley","termo"],["Línea deluxe","deluxe"],["Colaboraciones","bombilla"]];
+$("#highlights").innerHTML=HLS.map(([l,k])=>`<a class="hl" href="https://www.instagram.com/${CONFIG.instagram}/" target="_blank" rel="noopener"><i><svg viewBox="${k==="sprig"?"0 0 100 220":"0 0 200 230"}" aria-hidden="true">${ART[k]()}</svg></i>${l}</a>`).join("");
+
+/* menú móvil, año, reveal */
+const menu=$("#menu"), mb=$("#menuBtn");
+mb.addEventListener("click",()=>{const o=menu.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
+menu.addEventListener("click",e=>{if(e.target.tagName==="A"){menu.classList.remove("open");mb.setAttribute("aria-expanded","false")}});
+$("#yr").textContent=new Date().getFullYear();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv:not(.in)").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+body { background: #f4f9f9 }
+header { display: flex; justify-content: space-between; align-items: center; background: var(--petroleo); color: #fff; padding: 12px max(20px, calc((100% - 1100px) / 2)) }
+header :focus-visible { outline-color: #fff }
+.ver { padding-block: 10px; font-weight: 600 }
+.demo { background: var(--aviso-f); color: var(--aviso); text-align: center; padding: 8px 20px; font-size: .92rem }
+main { max-width: 1140px; margin: auto; padding: 32px 20px 80px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px }
+.cabeza { display: flex; justify-content: space-between; align-items: center; gap: 16px }
+h1 { font-size: 2.3rem; font-weight: 500; color: var(--petroleo) }
+h2 { font-size: 1.4rem; font-weight: 700; color: var(--petroleo); overflow-wrap: anywhere }
+
+.resumen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px }
+.resumen button { text-align: left; border: 2px solid transparent; background: #fff; border-radius: 16px; padding: 14px 18px }
+.resumen [aria-pressed=true] { border-color: var(--cristal) }
+.resumen b { display: block; font: 700 1.8rem/1.1 var(--titulo); font-variant-numeric: tabular-nums; color: var(--petroleo) }
+.resumen span { font-size: .92rem; color: var(--suave) }
+.resumen .cero b { color: var(--error) }
+
+input:not([type=checkbox]), select, textarea { width: 100%; min-height: 46px; border: 1.5px solid var(--linea); border-radius: 12px; background: #fff; padding: 9px 14px }
+.lista { list-style: none; margin: 0; padding: 0; background: #fff; border-radius: 18px }
+.fila { display: grid; grid-template-columns: 84px minmax(0, 1fr) 116px 158px 124px 60px; gap: 18px; align-items: center; padding: 12px 18px }
+.fila + .fila { border-top: 1px solid var(--vidrio) }
+.mini { width: 84px; height: 60px; display: grid; place-items: center; background: var(--vidrio); border-radius: 12px; overflow: hidden }
+.mini img { width: 100%; height: 100%; object-fit: contain; background: #fff }
+.mini .armazon { width: 88% }
+.sinfoto { font-size: .84rem; color: var(--suave) }
+.quien { min-width: 0; overflow-wrap: anywhere }
+.quien b { display: block; font-weight: 600 }
+.quien span { font-size: .9rem; color: var(--suave) }
+.estado { justify-self: start; font-size: .84rem; font-weight: 600; border-radius: 12px; padding: 3px 10px; background: var(--vidrio); color: var(--petroleo); white-space: nowrap }
+.estado.bajo { background: var(--aviso-f); color: var(--aviso) }
+.estado.cero { background: var(--error-f); color: var(--error) }
+.pasos { display: grid; grid-template-columns: 46px 56px 46px; gap: 4px }
+.pasos button { height: 46px; border: 0; border-radius: 12px; background: var(--vidrio); color: var(--petroleo); font-size: 1.5rem; line-height: 1; touch-action: manipulation }
+.pasos button:hover:not(:disabled) { background: var(--linea) }
+.pasos button:disabled { opacity: .4; cursor: default }
+.pasos input[type=number] { padding: 4px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; appearance: textfield }
+.pasos input::-webkit-inner-spin-button { appearance: none }
+.llave { display: flex; align-items: center; gap: 9px; min-height: 44px; font-size: .92rem; cursor: pointer }
+input[type=checkbox] { flex: none; width: 40px; height: 24px; margin: 0; appearance: none; border-radius: 12px; background: #8aa5a6; cursor: pointer; position: relative }
+input[type=checkbox]::after { content: ''; position: absolute; inset: 3px auto 3px 3px; width: 18px; border-radius: 50%; background: #fff; transition: translate .15s }
+input[type=checkbox]:checked { background: var(--cristal) }
+input[type=checkbox]:checked::after { translate: 16px }
+.editar { border: 0; padding: 0; background: none; color: var(--petroleo); font-weight: 600; text-decoration: underline; min-height: 44px }
+.nada { text-align: center; color: var(--suave); padding: 32px }
+.movs { margin-top: 20px }
+.movs ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px }
+.movs li { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; font-size: .95rem }
+.movs time { color: var(--suave) }
+
+#editor { width: 760px }
+#form { padding: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px }
+.ed-cab, .ed-pie { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.ed-pie { position: sticky; bottom: 0; background: #fff; padding-block: 14px; margin-bottom: -24px }
+.ed-pie .boton { margin-left: auto }
+.fotos { display: flex; flex-wrap: wrap; gap: 10px }
+.fotos:empty { display: none }
+.fotos figure { margin: 0 }
+.fotos img { width: 132px; height: 99px; object-fit: cover; border-radius: 12px; background: var(--vidrio) }
+.fotos figure div { display: flex; gap: 4px; margin-top: 4px }
+.fotos button { border: 0; border-radius: 8px; font-size: .84rem; padding: 8px; background: var(--vidrio); color: var(--petroleo) }
+.soltar { position: relative; display: grid; justify-items: center; text-align: center; padding: 20px; border: 2px dashed var(--linea); border-radius: 16px; cursor: pointer; color: var(--suave) }
+.soltar b { color: var(--petroleo) }
+.soltar.sobre, .soltar:focus-within { border-color: var(--cristal); background: var(--vidrio) }
+.campos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px }
+.campos label { grid-column: span 2; font-size: .92rem; font-weight: 500; display: grid; gap: 5px; align-content: start }
+.campos .a3 { grid-column: span 3 }
+.campos .a6, .campos .llave { grid-column: span 6 }
+.campos .llave { display: flex }
+.error { background: var(--error-f); color: var(--error); padding: 10px 14px; border-radius: 12px }
+.borrar { border: 0; background: none; color: var(--error); font-weight: 600; min-height: 44px }
+.rojo { background: var(--error) }
+.rojo:hover { background: #7c1d1d }
+.conf { padding: 28px; display: grid; gap: 14px; max-width: 420px }
+.conf div { display: flex; justify-content: flex-end; gap: 10px }
+.aviso { position: fixed; left: 50%; bottom: 24px; translate: -50%; z-index: 9; background: var(--noche); color: #fff; padding: 12px 22px; border-radius: 24px; width: max-content; max-width: calc(100vw - 40px) }
+
+@media (max-width: 940px) {
+  .resumen { grid-template-columns: repeat(2, 1fr) }
+  .resumen button { padding: 12px }
+  .resumen span { font-size: .84rem }
+  .fila { grid-template-columns: 84px minmax(0, 1fr) auto; gap: 10px 14px }
+  .quien { grid-column: 2 / 4 }
+  .pasos { grid-column: 1 / 3 }
+  .estado { grid-column: 1 / 3; grid-row: 3 }
+  .fila .llave { grid-column: 3; grid-row: 2 }
+  .editar { grid-column: 3; grid-row: 3; justify-self: end }
+}
+@media (max-width: 560px) {
+  .fila { padding-inline: 14px }
+  .campos label { grid-column: span 3 }
+  .campos .med { grid-column: span 2 }
+  .campos .a6, .campos .llave { grid-column: span 6 }
+  #form { padding: 18px }
+  .ed-pie { margin-bottom: -18px }
+}
+
+/* Inicio de sesión del personal */
+.cab-acc { display: flex; align-items: center; gap: 18px }
+.salir { border: 1.5px solid rgba(255, 255, 255, .6); border-radius: 20px; background: none; color: #fff; padding: 7px 16px; font-weight: 600 }
+.login { min-height: calc(100dvh - 70px); display: grid; place-items: center; padding: 24px 16px }
+.login-caja { width: min(100%, 400px); display: grid; gap: 16px; justify-items: center; padding: 32px 28px; background: #fff; border-radius: 24px; box-shadow: 0 20px 40px -24px rgba(6, 60, 68, .35); text-align: center }
+.login-caja label { width: 100%; display: grid; gap: 6px; text-align: left; font-weight: 500 }
+.login-caja .boton { width: 100% }
+.login-caja p { color: var(--suave) }
+.cargando-panel { padding: 60px 20px; text-align: center; color: var(--suave) }
+.clave { position: relative; display: block }
+.clave input { padding-right: 52px }
+.ojo { position: absolute; top: 50%; right: 6px; translate: 0 -50%; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--suave) }
+.ojo:hover { background: var(--vidrio); color: var(--petroleo) }
+.ojo svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round }
+.ojo[aria-pressed=true] .tacha { display: none }
+#d-clave { width: 440px }
+#d-clave .login-caja { box-shadow: none }
+.dc-acc { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+@media (max-width: 600px) {
+  .cab-acc { gap: 8px }
+  .cab-acc .largo { display: none }
+  .salir { padding: 7px 12px; font-size: .9rem }
+  .ver { font-size: .9rem }
+  header .marca img:last-child { display: none }
+}

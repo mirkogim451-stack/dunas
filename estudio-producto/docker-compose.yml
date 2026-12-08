@@ -1,0 +1,19 @@
+services:
+  backend:
+    build: ./backend
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      EP_DATA_DIR: /datos
+      EP_CORS_ORIGINS: '["http://localhost:8080"]'
+    volumes:
+      - datos:/datos
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+volumes:
+  datos:

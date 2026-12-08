@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mate Luego Existo — Mates personalizados (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde:#2f4a32; --verde-2:#3f6343; --yerba:#7d9a4a; --cuero:#8a5a36; --crema:#f6f0e6;
+    --papel:#fffaf2; --tinta:#1f2a1f; --gris:#6b6b60; --linea:#e6dccb; --wa:#25d366;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--tinta);background:var(--papel);line-height:1.5}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15}
+  a{color:inherit}
+  .demo-bar{background:#111;color:#ddd;font-size:12.5px;text-align:center;padding:7px 12px}
+  .demo-bar b{color:#fff}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(255,250,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+  .nav{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;gap:12px}
+  .logo{font-family:Fraunces,serif;font-weight:700;font-size:21px;color:var(--verde);text-decoration:none;letter-spacing:-.3px}
+  .logo span{color:var(--cuero)}
+  .nav-links{display:flex;gap:22px;font-size:14.5px;font-weight:500}
+  .nav-links a{text-decoration:none;opacity:.8}
+  .nav-links a:hover{opacity:1}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font:600 14.5px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s, box-shadow .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-wa{background:var(--wa);color:#fff;box-shadow:0 4px 14px rgba(37,211,102,.3)}
+  .btn-dark{background:var(--verde);color:#fff}
+  .btn-ghost{background:transparent;border:1.5px solid var(--verde);color:var(--verde)}
+  .btn svg{width:18px;height:18px}
+  @media(max-width:760px){.nav-links{display:none}.nav .btn{padding:9px 14px;font-size:13px}}
+
+  .hero{background:radial-gradient(ellipse at 80% 20%,#3f6343 0%,var(--verde) 60%);color:var(--crema);overflow:hidden}
+  .hero-in{max-width:1150px;margin:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;padding:64px 20px 70px;align-items:center}
+  .kicker{display:inline-block;font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-size:clamp(34px,5.2vw,58px);margin-bottom:16px}
+  .hero h1 em{font-style:normal;color:#d9b98a}
+  .hero p{font-size:17.5px;opacity:.9;max-width:520px;margin-bottom:26px}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .hero .btn-ghost{border-color:#e9dcc5;color:#f6f0e6}
+  .hero-art{position:relative;height:340px}
+  .hero-art svg{width:100%;height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.25))}
+  .trust{display:flex;gap:22px;margin-top:28px;font-size:13.5px;opacity:.85;flex-wrap:wrap}
+  @media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:40px 20px 46px}.hero-art{height:220px}}
+
+  section{padding:64px 20px}
+  .wrap{max-width:1150px;margin:auto}
+  .sec-title{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px;flex-wrap:wrap}
+  .sec-title h2{font-size:clamp(27px,3.5vw,38px);color:var(--verde)}
+  .sec-title p{color:var(--gris);max-width:460px}
+
+  .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .chip{white-space:nowrap;border:1.5px solid var(--linea);background:#fff;border-radius:999px;padding:8px 15px;font:500 14px Inter;cursor:pointer;color:var(--tinta)}
+  .chip.on{background:var(--verde);border-color:var(--verde);color:#fff}
+  .search{margin-left:auto;display:flex;align-items:center;gap:8px;border:1.5px solid var(--linea);background:#fff;border-radius:999px;padding:8px 14px;min-width:220px}
+  .search input{border:0;outline:0;font:15px Inter;width:100%;background:transparent}
+  @media(max-width:760px){.search{margin-left:0;width:100%}}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+  .card{background:#fff;border:1px solid var(--linea);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .18s, box-shadow .18s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(47,74,50,.12)}
+  .card .img{aspect-ratio:1/1;display:grid;place-items:center;position:relative}
+  .card .img svg{width:72%;height:72%}
+  .badge{position:absolute;top:12px;left:12px;background:#fff;color:var(--cuero);font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+  .badge.p{left:auto;right:12px;background:var(--cuero);color:#fff}
+  .card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card h3{font-size:17.5px}
+  .card .desc{font-size:13.5px;color:var(--gris);flex:1}
+  .card .row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+  .price{font-weight:600;font-size:16px}
+  .price small{font-weight:400;color:var(--gris);font-size:12px}
+  .mini-wa{background:var(--wa);color:#fff;border:0;border-radius:999px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer}
+  .mini-wa svg{width:19px;height:19px}
+  .empty{color:var(--gris);padding:30px 0}
+
+  .steps{background:var(--crema)}
+  .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .step{background:#fff;border-radius:18px;padding:22px;border:1px solid var(--linea)}
+  .step b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--verde);color:#fff;margin-bottom:12px;font-family:Fraunces}
+  .step h3{font-size:18px;margin-bottom:6px}
+  .step p{font-size:14px;color:var(--gris)}
+  @media(max-width:860px){.steps-grid{grid-template-columns:1fr 1fr}}
+
+  .empresas{background:var(--verde);color:var(--crema)}
+  .emp-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .empresas h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}
+  .empresas ul{list-style:none;margin:20px 0;display:grid;gap:10px}
+  .empresas li{display:flex;gap:10px}
+  .empresas li:before{content:"✓";color:#d9b98a;font-weight:700}
+  form.quote{background:var(--papel);color:var(--tinta);border-radius:20px;padding:26px;display:grid;gap:14px}
+  form.quote h3{font-size:21px;color:var(--verde)}
+  label{font-size:13px;font-weight:600;display:grid;gap:6px}
+  input,select,textarea{font:15px Inter;padding:11px 13px;border:1.5px solid var(--linea);border-radius:12px;background:#fff;color:var(--tinta)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--yerba);border-color:transparent}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:860px){.emp-grid{grid-template-columns:1fr}}
+
+  .info{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .info div{background:#fff;border:1px solid var(--linea);border-radius:18px;padding:22px}
+  .info h3{font-size:18px;color:var(--verde);margin-bottom:6px}
+  .info p{color:var(--gris);font-size:14.5px}
+  @media(max-width:760px){.info{grid-template-columns:1fr}}
+
+  footer{background:#1d2b1f;color:#cfd6c8;padding:34px 20px;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  .fab{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .fab svg{width:30px;height:30px}
+
+  .modal{position:fixed;inset:0;background:rgba(20,28,20,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal.open{display:flex}
+  .sheet{background:var(--papel);border-radius:22px;max-width:820px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr}
+  .sheet .img{display:grid;place-items:center;min-height:320px}
+  .sheet .img svg{width:70%;height:70%}
+  .sheet .content{padding:26px;display:grid;gap:14px;align-content:start}
+  .sheet h3{font-size:26px;color:var(--verde)}
+  .close{position:absolute;top:10px;right:14px;background:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}
+  .swatches{display:flex;gap:8px;flex-wrap:wrap}
+  .sw{border:1.5px solid var(--linea);background:#fff;border-radius:999px;padding:7px 13px;cursor:pointer;font:500 13.5px Inter;display:flex;gap:7px;align-items:center}
+  .sw i{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+  .sw.on{border-color:var(--verde);box-shadow:0 0 0 2px var(--verde) inset}
+  .note{font-size:12.5px;color:var(--gris)}
+  @media(max-width:760px){.sheet{grid-template-columns:1fr}.sheet .img{min-height:220px}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><b>Demo de propuesta</b> — diseño de ejemplo para Mate Luego Existo. Fotos, productos y precios son ilustrativos.</div>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="#">mate luego <span>existo</span></a>
+    <div class="nav-links">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#como">Cómo comprar</a>
+      <a href="#empresas">Empresas</a>
+      <a href="#info">Envíos</a>
+    </div>
+    <a class="btn btn-wa" data-wa="Hola! Vengo de la web y quería hacer una consulta 🧉"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Consultar</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <div>
+      <span class="kicker">Bahía Blanca · Envíos a todo el país</span>
+      <h1>Mates con <em>tu nombre</em>, tu logo y tu historia.</h1>
+      <p>Mates, bombillas y kits personalizados a mano. Elegí el modelo, contanos qué grabar y te respondemos por WhatsApp con precio y fecha de entrega.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-wa" href="#catalogo">Ver catálogo</a>
+        <a class="btn btn-ghost" href="#empresas">Regalos empresariales</a>
+      </div>
+      <div class="trust"><span>🧉 Personalización a mano</span><span>📦 Envíos a todo el país</span><span>📅 Atención con cita previa</span></div>
+    </div>
+    <div class="hero-art" id="heroArt"></div>
+  </div>
+</section>
+
+<section id="catalogo">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>Catálogo</h2>
+      <p>Tocá cualquier producto para elegir color y personalización. La consulta te llega armada por WhatsApp.</p>
+    </div>
+    <div class="tools">
+      <div class="chips" id="chips"></div>
+      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Buscar: imperial, termo, kit…"></label>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="steps" id="como">
+  <div class="wrap">
+    <div class="sec-title"><h2>Cómo comprar</h2><p>Simple, sin registrarte ni pagar online.</p></div>
+    <div class="steps-grid">
+      <div class="step"><b>1</b><h3>Elegí</h3><p>Navegá el catálogo y elegí modelo y color.</p></div>
+      <div class="step"><b>2</b><h3>Personalizá</h3><p>Escribí el nombre, frase o subí la idea de tu logo.</p></div>
+      <div class="step"><b>3</b><h3>Consultá</h3><p>Se abre WhatsApp con tu pedido ya escrito.</p></div>
+      <div class="step"><b>4</b><h3>Recibí</h3><p>Retirás con cita previa o te lo enviamos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="empresas" id="empresas">
+  <div class="wrap emp-grid">
+    <div>
+      <span class="kicker">Regalos empresariales</span>
+      <h2>Fin de año, aniversarios, eventos y onboarding.</h2>
+      <p style="opacity:.9">Mates y kits con el logo de tu empresa, pensados para clientes, equipos y proveedores.</p>
+      <ul>
+        <li>Grabado con logo y nombre de cada persona</li>
+        <li>Kits armados: mate + bombilla + yerbera + termo</li>
+        <li>Packaging de regalo con tarjeta</li>
+        <li>Envíos a todas las sucursales del país</li>
+      </ul>
+    </div>
+    <form class="quote" id="quote">
+      <h3>Pedí presupuesto</h3>
+      <label>Empresa<input name="empresa" required placeholder="Nombre de la empresa"></label>
+      <div class="two">
+        <label>Cantidad<input name="cant" type="number" min="1" required placeholder="Ej: 40"></label>
+        <label>¿Para cuándo?<input name="fecha" type="date"></label>
+      </div>
+      <label>Producto de interés
+        <select name="prod"><option>Kit completo</option><option>Mate imperial</option><option>Mate de madera</option><option>Termo + mate</option><option>Todavía no sé</option></select>
+      </label>
+      <label>¿Lleva logo?<select name="logo"><option>Sí, con logo</option><option>No, solo nombre</option><option>A definir</option></select></label>
+      <label>Comentarios<textarea name="com" rows="2" placeholder="Colores, presupuesto por unidad, etc."></textarea></label>
+      <button class="btn btn-wa" type="submit">Enviar pedido por WhatsApp</button>
+      <span class="note">Se abre WhatsApp con los datos cargados. No se envía nada sin tu confirmación.</span>
+    </form>
+  </div>
+</section>
+
+<section id="info">
+  <div class="wrap info">
+    <div><h3>📦 Envíos</h3><p>A todo el país por correo. En Bahía Blanca, retiro con cita previa.</p></div>
+    <div><h3>⏱️ Demoras</h3><p>Los personalizados llevan unos días de trabajo. Te confirmamos la fecha antes de empezar.</p></div>
+    <div><h3>💳 Pagos</h3><p>Transferencia, efectivo y otros medios a coordinar por WhatsApp.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="font-family:Fraunces;font-size:18px;color:#fff">mate luego existo</b><br>Bahía Blanca · Atención con cita previa</div>
+    <div><a href="https://www.instagram.com/mateluegoexistoo/" target="_blank" rel="noopener">Instagram @mateluegoexistoo</a></div>
+  </div>
+</footer>
+
+<a class="fab" data-wa="Hola! Vengo de la web 🧉" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+
+<div class="modal" id="modal">
+  <div class="sheet" style="position:relative">
+    <button class="close" id="close" aria-label="Cerrar">×</button>
+    <div class="img" id="mImg"></div>
+    <div class="content">
+      <h3 id="mName"></h3>
+      <p id="mDesc" style="color:var(--gris)"></p>
+      <div class="price" id="mPrice"></div>
+      <div><b style="font-size:13px">Color</b><div class="swatches" id="mColors" style="margin-top:8px"></div></div>
+      <label id="mPersWrap">Personalización (nombre, frase, iniciales)<input id="mPers" placeholder="Ej: Juli · Feliz cumple"></label>
+      <label>Cantidad<input id="mCant" type="number" min="1" value="1"></label>
+      <button class="btn btn-wa" id="mBtn">Consultar este producto por WhatsApp</button>
+      <span class="note">Precio de referencia. La personalización se confirma por WhatsApp.</span>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== Configuración =====
+const WA = "5492915048228"; // número público de la ficha de Google Maps (0291 504-8228)
+
+// ===== Ilustraciones SVG (reemplazar por fotos reales) =====
+function mateSVG(body, ring="#c9ccd1", deco){
+  return `<svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="100" cy="205" rx="58" ry="8" fill="rgba(0,0,0,.08)"/>
+    <rect x="118" y="8" width="7" height="92" rx="3" transform="rotate(14 121 54)" fill="#b8bcc2"/>
+    <path d="M62 70 Q40 110 50 150 Q62 200 100 200 Q138 200 150 150 Q160 110 138 70 Z" fill="${body}"/>
+    ${deco||""}
+    <path d="M58 62 h84 a6 6 0 0 1 6 6 v6 a6 6 0 0 1 -6 6 h-84 a6 6 0 0 1 -6 -6 v-6 a6 6 0 0 1 6 -6z" fill="${ring}"/>
+    <path d="M70 66 h60" stroke="rgba(255,255,255,.6)" stroke-width="2"/>
+    <path d="M66 110 Q60 140 72 170" stroke="rgba(255,255,255,.18)" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+const decoCuero = `<path d="M54 150 Q62 200 100 200 Q138 200 146 150 Z" fill="rgba(0,0,0,.25)"/><path d="M56 152 Q100 162 144 152" stroke="#e8d3a8" stroke-width="2" stroke-dasharray="4 4" fill="none"/>`;
+const decoVetas = `<path d="M70 95 Q85 140 75 185 M100 85 Q110 140 100 198 M128 95 Q118 140 128 185" stroke="rgba(0,0,0,.15)" stroke-width="3" fill="none"/>`;
+const decoGrabado = `<text x="100" y="140" text-anchor="middle" font-family="Georgia" font-size="22" fill="rgba(255,255,255,.85)" font-style="italic">Juli</text>`;
+function termoSVG(c){
+  return `<svg viewBox="0 0 200 220"><ellipse cx="100" cy="208" rx="40" ry="7" fill="rgba(0,0,0,.08)"/>
+  <rect x="70" y="40" width="60" height="165" rx="16" fill="${c}"/><rect x="78" y="12" width="44" height="34" rx="8" fill="#2b2b2b"/>
+  <rect x="122" y="18" width="16" height="10" rx="4" fill="#2b2b2b"/><rect x="78" y="60" width="8" height="120" rx="4" fill="rgba(255,255,255,.25)"/></svg>`;
+}
+function bombillaSVG(c){
+  return `<svg viewBox="0 0 200 220"><g transform="rotate(-30 100 110)"><rect x="96" y="20" width="9" height="160" rx="4" fill="${c}"/>
+  <ellipse cx="100.5" cy="185" rx="16" ry="11" fill="${c}"/><circle cx="94" cy="183" r="1.6" fill="#888"/><circle cx="100" cy="186" r="1.6" fill="#888"/><circle cx="106" cy="183" r="1.6" fill="#888"/>
+  <rect x="93" y="18" width="15" height="10" rx="4" fill="#d8b15a"/></g></svg>`;
+}
+function kitSVG(){
+  return `<svg viewBox="0 0 220 220"><rect x="20" y="120" width="180" height="80" rx="10" fill="#c9a77c"/><rect x="20" y="120" width="180" height="16" fill="#b48d5f"/>
+  <g transform="translate(18,10) scale(.62)">${mateSVG("#5b3a24","#c9ccd1",decoCuero).replace(/<\/?svg[^>]*>/g,"")}</g>
+  <g transform="translate(112,0) scale(.6)">${termoSVG("#2f4a32").replace(/<\/?svg[^>]*>/g,"")}</g>
+  <path d="M110 120 v80" stroke="#8a5a36" stroke-width="5"/><text x="110" y="172" text-anchor="middle" font-family="Georgia" font-size="13" fill="#fff">KIT</text></svg>`;
+}
+
+// ===== Productos de ejemplo =====
+const COLORS = {Negro:"#2a2a2a", Suela:"#8a5a36", Natural:"#c99a5f", Verde:"#3f6343", Bordó:"#6d2333", Gris:"#7b7f86", Blanco:"#e9e5dc", Plata:"#c9ccd1", Dorada:"#d8b15a"};
+const P = [
+  {id:1,cat:"Mates",name:"Mate Imperial",price:"desde $ 38.000",desc:"Calabaza forrada en cuero, virola de alpaca. El clásico para regalar.",colors:["Negro","Suela","Bordó"],pers:true,badge:"Más pedido",art:c=>mateSVG(c,"#c9ccd1",decoCuero)},
+  {id:2,cat:"Mates",name:"Mate Camionero",price:"desde $ 32.000",desc:"Boca ancha, base de cuero cosido. Ideal para el día a día.",colors:["Suela","Negro","Natural"],pers:true,art:c=>mateSVG(c,"#b8bcc2",decoCuero)},
+  {id:3,cat:"Mates",name:"Mate de Madera Grabado",price:"desde $ 18.000",desc:"Algarrobo curado, grabado láser con nombre o frase.",colors:["Natural","Suela"],pers:true,badge:"Personalizable",art:c=>mateSVG(c,"#c9ccd1",decoVetas+decoGrabado)},
+  {id:4,cat:"Mates",name:"Mate Torpedo",price:"desde $ 29.000",desc:"Calabaza torpedo con virola lisa para grabar iniciales.",colors:["Negro","Verde","Suela"],pers:true,art:c=>mateSVG(c,"#d8b15a",decoCuero)},
+  {id:5,cat:"Bombillas",name:"Bombilla Pico de Loro",price:"desde $ 12.000",desc:"Alpaca, filtro desarmable para limpiar fácil.",colors:["Plata","Dorada"],pers:false,art:c=>bombillaSVG(c)},
+  {id:6,cat:"Bombillas",name:"Bombilla Grabada",price:"desde $ 15.000",desc:"Con nombre grabado en el pico. Va perfecta con cualquier mate.",colors:["Plata","Dorada"],pers:true,badge:"Personalizable",art:c=>bombillaSVG(c)},
+  {id:7,cat:"Termos",name:"Termo 1 L con nombre",price:"desde $ 45.000",desc:"Acero inoxidable, pico cebador. Vinilo o grabado con tu nombre.",colors:["Verde","Negro","Blanco","Bordó"],pers:true,art:c=>termoSVG(c)},
+  {id:8,cat:"Kits",name:"Kit Regalo Completo",price:"desde $ 85.000",desc:"Mate imperial + bombilla + termo + yerbera en caja de regalo.",colors:["Negro","Suela"],pers:true,badge:"Ideal regalo",art:()=>kitSVG()},
+  {id:9,cat:"Kits",name:"Kit Egresados",price:"consultar",desc:"Mate + bombilla con nombre y año de la promo. Precio por cantidad.",colors:["Negro","Verde","Bordó"],pers:true,art:c=>mateSVG(c,"#c9ccd1",decoGrabado)},
+  {id:10,cat:"Empresas",name:"Kit Corporativo con Logo",price:"según cantidad",desc:"Kit completo con logo grabado y tarjeta personalizada.",colors:["Negro","Suela","Verde"],pers:true,badge:"Empresas",art:()=>kitSVG()},
+];
+const BG = ["#efe6d6","#e7eedf","#f3e3d3","#e9e3ef"];
+
+// ===== Render =====
+const cats = ["Todos",...new Set(P.map(p=>p.cat))];
+let cat="Todos", q="";
+const $ = s=>document.querySelector(s);
+const waSVG = $(".fab").innerHTML;
+function waLink(msg){ return `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`; }
+document.querySelectorAll("[data-wa]").forEach(a=>{a.href=waLink(a.dataset.wa);a.target="_blank";a.rel="noopener"});
+
+$("#chips").innerHTML = cats.map(c=>`<button class="chip${c==="Todos"?" on":""}" data-c="${c}">${c}</button>`).join("");
+$("#chips").onclick = e=>{ if(!e.target.dataset.c) return; cat=e.target.dataset.c; document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===e.target)); render(); };
+$("#q").oninput = e=>{ q=e.target.value.toLowerCase(); render(); };
+
+function render(){
+  const list = P.filter(p=>(cat==="Todos"||p.cat===cat) && (p.name+p.desc+p.cat).toLowerCase().includes(q));
+  $("#grid").innerHTML = list.length ? list.map((p,i)=>`
+    <article class="card" data-id="${p.id}">
+      <div class="img" style="background:${BG[p.id%BG.length]}">${p.art(COLORS[p.colors[0]])}
+        ${p.badge?`<span class="badge">${p.badge}</span>`:""}${p.pers?`<span class="badge p">✎ Con nombre</span>`:""}</div>
+      <div class="body"><h3>${p.name}</h3><p class="desc">${p.desc}</p>
+        <div class="row"><span class="price">${p.price}</span><button class="mini-wa" data-quick="${p.id}" aria-label="Consultar">${waSVG}</button></div></div>
+    </article>`).join("") : `<p class="empty">No encontramos productos con esa búsqueda.</p>`;
+}
+render();
+
+$("#grid").onclick = e=>{
+  const quick = e.target.closest("[data-quick]");
+  if(quick){ e.stopPropagation(); const p=P.find(x=>x.id==quick.dataset.quick); window.open(waLink(`Hola! Vi en la web el *${p.name}* y quería consultar precio y disponibilidad 🧉`),"_blank"); return; }
+  const card = e.target.closest(".card"); if(card) openModal(+card.dataset.id);
+};
+
+// ===== Modal =====
+let cur, color;
+function openModal(id){
+  cur = P.find(p=>p.id===id); color = cur.colors[0];
+  $("#mName").textContent = cur.name; $("#mDesc").textContent = cur.desc; $("#mPrice").textContent = cur.price;
+  $("#mColors").innerHTML = cur.colors.map((c,i)=>`<button class="sw${i?"":" on"}" data-col="${c}"><i style="background:${COLORS[c]}"></i>${c}</button>`).join("");
+  $("#mPersWrap").style.display = cur.pers ? "" : "none"; $("#mPers").value=""; $("#mCant").value=1;
+  paint(); $("#modal").classList.add("open");
+}
+function paint(){ $("#mImg").style.background = BG[cur.id%BG.length]; $("#mImg").innerHTML = cur.art(COLORS[color]); }
+$("#mColors").onclick = e=>{ const b=e.target.closest("[data-col]"); if(!b) return; color=b.dataset.col; document.querySelectorAll(".sw").forEach(x=>x.classList.toggle("on",x===b)); paint(); };
+$("#close").onclick = ()=>$("#modal").classList.remove("open");
+$("#modal").onclick = e=>{ if(e.target.id==="modal") $("#modal").classList.remove("open"); };
+$("#mBtn").onclick = ()=>{
+  const pers = $("#mPers").value.trim();
+  let msg = `Hola! Vi en la web el *${cur.name}* 🧉\n• Color: ${color}\n• Cantidad: ${$("#mCant").value}`;
+  if(pers) msg += `\n• Personalización: "${pers}"`;
+  msg += `\n¿Me pasan precio y demora?`;
+  window.open(waLink(msg),"_blank");
+};
+
+// ===== Presupuesto empresas =====
+$("#quote").onsubmit = e=>{
+  e.preventDefault(); const f = new FormData(e.target);
+  const msg = `Hola! Quiero pedir presupuesto para *regalos empresariales* 🧉\n• Empresa: ${f.get("empresa")}\n• Cantidad: ${f.get("cant")}\n• Para: ${f.get("fecha")||"a definir"}\n• Producto: ${f.get("prod")}\n• Logo: ${f.get("logo")}` + (f.get("com")?`\n• Comentarios: ${f.get("com")}`:"");
+  window.open(waLink(msg),"_blank");
+};
+
+// ===== Hero =====
+$("#heroArt").innerHTML = `
+  <div style="position:absolute;left:4%;top:12%;width:46%;transform:rotate(-8deg)">${mateSVG("#5b3a24","#c9ccd1",decoCuero)}</div>
+  <div style="position:absolute;left:42%;top:0;width:44%;transform:rotate(6deg)">${mateSVG("#c99a5f","#d8b15a",decoVetas+decoGrabado)}</div>
+  <div style="position:absolute;right:0;top:30%;width:30%">${termoSVG("#7d9a4a")}</div>`;
+</script>
+</body>
+</html>

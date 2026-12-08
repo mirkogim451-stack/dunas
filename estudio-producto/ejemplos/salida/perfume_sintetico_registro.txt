@@ -1,0 +1,12 @@
+[A] Análisis: {"formato": "JPEG", "ancho": 600, "alto": 800, "modo_original": "RGB", "orientacion_exif": 1, "orientacion_corregida": false, "tiene_perfil_icc": false, "nombre_perfil_icc": null, "tiene_transparencia": false, "porcentaje_transparente": 0.0, "color_fondo_estimado": [250, 250, 250], "uniformidad_fondo": 0.0, "nitidez_laplaciana": 615.3, "ruido_estimado": 0.0, "sha256": "cd0626c66b5ea23fb04773c202c261c2a77439dd8e234dd56905c63256e02b67", "bytes": 28608}
+[B] Fondo: IA (isnet-general-use) + clave de color | halo 0.0% | producto 28.6% del lienzo
+[E] Texto -> «105ML»: 0 píxeles cambiados fuera de la región
+[F] Exportado 660x860 px, 83 KB, alfa=True, exterior transparente 99.966%, errores=[]
+    OK  Original intacto: Hash SHA-256 del archivo original sin cambios.
+    OK  Proporciones conservadas: Escala horizontal 1.0000, vertical 1.0000 (origen 600×800, resultado 600×800).
+    OK  Color fiel al original: Diferencia media de color en el producto: 1.33 (Lab, valores < 3 son prácticamente imperceptibles).
+    OK  Canal alfa válido: 70.71% de píxeles totalmente transparentes, 1.03% semitransparentes.
+    OK  Producto completo (no toca el borde): 0.00% del borde del lienzo tiene opacidad. Si el producto ya estaba cortado en la foto original, esto no se puede corregir.
+    OK  Sin halos visibles: 0.00% de los píxeles del contorno conservan el color del fondo.
+    OK  Texto «105ML»: sólo cambia la región: 0 píxeles modificados fuera de la región seleccionada.
+Listo en 4.6 s -> C:\Users\Mauricio Gimenez\Documents\Bot Apuestas\estudio-producto\ejemplos\salida
